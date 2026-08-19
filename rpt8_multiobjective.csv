@@ -1,0 +1,5 @@
+Scenario,α1,α2,α3,Z1 Cost,Z2 Emiss,Z3 Service,Open Fac,EV %
+Balanced,0.4,0.3,0.3,$3.03M,3.9 kg,33.5093,3,100%
+Cost-Priority,0.7,0.15,0.15,$2.05M,2.8 kg,20.3119,2,100%
+Emission-Priority,0.15,0.7,0.15,$6.39M,3.8 kg,71.6085,7,100%
+Service-Priority,0.15,0.15,0.7,$8.97M,4.1 kg,96.1044,10,100%

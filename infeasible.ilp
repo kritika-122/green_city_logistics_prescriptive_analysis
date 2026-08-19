@@ -1,0 +1,23 @@
+\ Model GreenCity_MIP_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xf64e84d4e3049222
+Minimize
+ 
+Subject To
+ demand_sat[Z001]: x[L001,Z001] + x[L002,Z001] + x[L003,Z001]
+   + x[L004,Z001] + x[L005,Z001] + x[L006,Z001] + x[L007,Z001]
+   + x[L008,Z001] + x[L009,Z001] + x[L010,Z001] + x[L011,Z001]
+   + x[L012,Z001] + x[L013,Z001] + x[L014,Z001] + x[L015,Z001]
+   + x[L016,Z001] + x[L017,Z001] + x[L018,Z001] + x[L019,Z001]
+   + x[L020,Z001] + x[L021,Z001] + x[L022,Z001] + x[L023,Z001]
+   + x[L024,Z001] + x[L025,Z001] = 350
+ c103_2hr[L009,Z001]: 120 z[L009,Z001] >= 2
+ c103_2hr[L020,Z001]: 120 z[L020,Z001] >= 3
+ c103_full[L009,Z001]: x[L009,Z001] - 350 z[L009,Z001] = 0
+ c103_full[L020,Z001]: x[L020,Z001] - 350 z[L020,Z001] = 0
+Bounds
+ x[L009,Z001] free
+ x[L020,Z001] free
+Binaries
+ z[L009,Z001] z[L020,Z001]
+End

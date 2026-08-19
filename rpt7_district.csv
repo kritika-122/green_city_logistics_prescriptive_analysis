@@ -1,0 +1,7 @@
+District,Daily Demand,Facilities,Avg Travel(min),Tot CO2 (kg),Cost/pkg
+Downtown,985,3,1.6,0.07,$0.0002
+East Side,1695,3,4.8,0.69,$0.0010
+West Side,1580,3,1.9,0.18,$0.0003
+South District,1770,3,4.7,1.79,$0.0029
+North District,1530,3,5.5,0.85,$0.0014
+Central,940,3,1.6,0.31,$0.0010

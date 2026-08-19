@@ -1,0 +1,6 @@
+Scenario,Weights,Cost ($),Emissions,Service,Facilities,Feasible
+Base Case,"(0.4,0.3,0.3)",3575173,3.1,2399.5069,5,Yes
+Demand +25%,"(0.4,0.3,0.3)",3601171,2.8,2399.5069,5,Yes
+Emission Cap Tighter,"(0.4,0.3,0.3)",3575173,3.1,2399.5069,5,Yes
+Setup Cost +30%,"(0.4,0.3,0.3)",4163173,3.1,2399.5069,5,Yes
+Electric Vehicles Only,"(0.4,0.3,0.3)",3586174,2.6,2399.5069,5,Yes

@@ -1,0 +1,7 @@
+Zone,District,Daily Demand,Packages Delivered,Full Service?,Served By,Stops at Facility,Max Stops OK? (<=6),Travel Time (min),2hr Window OK?,Vehicle,LEZ Zone?,EV Used in LEZ?
+Z001,Downtown,350,350,YES,L003,5,YES,1,YES,Delivery Truck - Electric,Yes,YES
+Z002,Downtown,325,325,YES,L003,5,YES,1,YES,Delivery Truck - Electric,Yes,YES
+Z003,Downtown,310,310,YES,L003,5,YES,1,YES,Delivery Truck - Electric,Yes,YES
+Z020,Central,315,315,YES,L024,1,YES,1,YES,Delivery Truck - Electric,Yes,YES
+Z025,Central,310,310,YES,L003,5,YES,1,YES,Delivery Truck - Electric,Yes,YES
+Z026,Central,315,315,YES,L003,5,YES,1,YES,Delivery Truck - Electric,Yes,YES

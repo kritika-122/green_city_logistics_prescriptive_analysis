@@ -1,0 +1,31 @@
+Zone,District,Daily Demand,Priority Demand,Served By,Distance (km),Travel Time (min),Window (min),On Time?,Vehicle,LEZ Zone?
+Z001,Downtown,350,147.0,L003,0.42,1,720,Yes,Delivery Truck - Electric,Yes
+Z002,Downtown,325,123.5,L003,0.37,1,720,Yes,Delivery Truck - Electric,Yes
+Z003,Downtown,310,139.5,L003,0.03,1,840,Yes,Cargo Scooter - Electric,Yes
+Z004,East Side,280,89.6,L005,0.34,1,660,Yes,Electric Cargo Bike,Yes
+Z005,East Side,295,88.5,L005,0.03,1,540,Yes,Cargo Scooter - Electric,Yes
+Z006,East Side,270,75.6,L003,1.08,3,540,Yes,Electric Cargo Bike,Yes
+Z007,West Side,260,91.0,L024,0.54,2,660,Yes,Cargo Scooter - Electric,Yes
+Z008,West Side,275,110.0,L024,0.43,1,660,Yes,Cargo Scooter - Electric,Yes
+Z009,West Side,240,86.4,L003,0.5,1,480,Yes,Cargo Scooter - Electric,Yes
+Z010,South District,305,76.2,L012,0.34,1,540,Yes,Cargo Van - Conventional,No
+Z011,South District,290,63.8,L012,0.31,1,540,Yes,Cargo Van - Conventional,No
+Z012,South District,285,74.1,L012,0.02,1,540,Yes,Cargo Van - Conventional,No
+Z013,North District,265,90.1,L014,0.48,1,660,Yes,Cargo Scooter - Electric,Yes
+Z014,North District,250,95.0,L014,0.02,1,780,Yes,Cargo Scooter - Electric,Yes
+Z015,North District,245,78.4,L014,0.81,2,600,Yes,Cargo Scooter - Electric,Yes
+Z016,East Side,285,82.6,L005,1.47,4,600,Yes,Cargo Scooter - Electric,Yes
+Z017,West Side,265,87.5,L003,0.48,1,600,Yes,Cargo Scooter - Electric,Yes
+Z018,South District,300,72.0,L005,0.87,3,420,Yes,Cargo Van - Conventional,No
+Z019,North District,255,91.8,L014,0.51,1,660,Yes,Cargo Scooter - Electric,Yes
+Z020,Central,315,132.3,L024,0.42,1,780,Yes,Delivery Truck - Electric,Yes
+Z021,East Side,280,86.8,L005,0.67,2,600,Yes,Cargo Scooter - Electric,Yes
+Z022,North District,260,91.0,L014,0.61,2,720,Yes,Cargo Scooter - Electric,Yes
+Z023,South District,295,67.9,L012,0.36,1,480,Yes,Cargo Van - Conventional,No
+Z024,West Side,270,91.8,L024,0.03,1,540,Yes,Delivery Truck - Electric,Yes
+Z025,Central,310,124.0,L003,0.49,1,720,Yes,Delivery Truck - Electric,Yes
+Z026,Central,315,122.9,L003,0.34,1,720,Yes,Cargo Scooter - Electric,Yes
+Z027,East Side,285,82.6,L005,0.13,1,540,Yes,Cargo Scooter - Electric,Yes
+Z028,West Side,270,86.4,L024,0.32,1,600,Yes,Cargo Scooter - Electric,Yes
+Z029,South District,295,73.8,L012,0.24,1,480,Yes,Cargo Van - Conventional,No
+Z030,North District,255,94.3,L014,0.3,1,600,Yes,Cargo Scooter - Electric,Yes

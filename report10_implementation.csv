@@ -1,0 +1,4 @@
+Phase,Timing,Facilities,Setup Cost ($),Monthly OpEx ($),Demand Covered,Risk Level
+Phase 1,Months 1–3,L003,410000,18200,2385,Low
+Phase 2,Months 4–7,"L005, L012",870000,31600,3195,Medium
+Phase 3,Months 8–12,"L024, L014",680000,36500,2920,Monitor EV range

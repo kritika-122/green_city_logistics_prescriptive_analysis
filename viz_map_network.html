@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ada94c0519fc7feb5f4510390f5be489 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position:fixed;bottom:30px;left:30px;z-index:1000;
+                background:white;padding:12px;border-radius:8px;
+                border:1px solid #ccc;font-size:12px;line-height:1.8">
+    <b>GreenCity Logistics Network</b><br>
+    <span style="color:#2C7BB6">■</span> Downtown &nbsp;
+    <span style="color:#D7191C">■</span> East Side &nbsp;
+    <span style="color:#1A9641">■</span> West Side<br>
+    <span style="color:#FDAE61">■</span> South District &nbsp;
+    <span style="color:#762A83">■</span> North District &nbsp;
+    <span style="color:#F46D43">■</span> Central<br><hr>
+    <span style="font-size:16px">★</span> Open facility &nbsp;
+    <span style="font-size:16px">✕</span> Candidate (not opened)<br>
+    <span style="color:#222;font-size:15px">●</span> Demand zone
+    </div>
+    
+            <div class="folium-map" id="map_ada94c0519fc7feb5f4510390f5be489" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ada94c0519fc7feb5f4510390f5be489 = L.map(
+                "map_ada94c0519fc7feb5f4510390f5be489",
+                {
+                    center: [40.717782, -73.99217300000001],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5d5662fe483d09ab2b53f89684f0ffb2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5d5662fe483d09ab2b53f89684f0ffb2.addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_0ac38ab5c349a80eb6f8a1fe2936d4ce = L.marker(
+                [40.7128, -73.996],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_4bb6609b42d8ffb249d22d981a0fd2f1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f369250f5d77147f34ea9ba1ecabf39 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c5e65ccbfb481e71b28ecddf083794b8 = $(`<div id="html_c5e65ccbfb481e71b28ecddf083794b8" style="width: 100.0%; height: 100.0%;">         <b>L001</b> — Downtown<br>         Building: Warehouse<br>         Capacity: 5,000 pkg/day<br>         Setup cost: $480,000<br>         Suitability: 0.92<br>         Zoning: Low<br>         <b style="color:green">✓ OPENED</b><br>         Assigned demand: 985 (20% util)         </div>`)[0];
+                popup_9f369250f5d77147f34ea9ba1ecabf39.setContent(html_c5e65ccbfb481e71b28ecddf083794b8);
+            
+        
+
+        marker_0ac38ab5c349a80eb6f8a1fe2936d4ce.bindPopup(popup_9f369250f5d77147f34ea9ba1ecabf39)
+        ;
+
+        
+    
+    
+            marker_0ac38ab5c349a80eb6f8a1fe2936d4ce.bindTooltip(
+                `<div>
+                     ★ L001 (OPEN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0ac38ab5c349a80eb6f8a1fe2936d4ce.setIcon(icon_4bb6609b42d8ffb249d22d981a0fd2f1);
+            
+    
+            var circle_8ad2237315398a8c43c82c3042015f51 = L.circle(
+                [40.7128, -73.996],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C7BB6", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 39.4, "stroke": true, "weight": 1.5}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_3c7303ae375cfa2eec6a42871565a378 = L.marker(
+                [40.7148, -73.998],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_5f2ffa9f2c462ffeb4c54daf73db9b8f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5f27e80476c5cb15d266a00fdb3f306e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3efbc504c2d99213bf0f79df5cfd6978 = $(`<div id="html_3efbc504c2d99213bf0f79df5cfd6978" style="width: 100.0%; height: 100.0%;">         <b>L002</b> — Downtown<br>         Building: Retail Space<br>         Capacity: 2,500 pkg/day<br>         Setup cost: $320,000<br>         Suitability: 0.85<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_5f27e80476c5cb15d266a00fdb3f306e.setContent(html_3efbc504c2d99213bf0f79df5cfd6978);
+            
+        
+
+        marker_3c7303ae375cfa2eec6a42871565a378.bindPopup(popup_5f27e80476c5cb15d266a00fdb3f306e)
+        ;
+
+        
+    
+    
+            marker_3c7303ae375cfa2eec6a42871565a378.bindTooltip(
+                `<div>
+                     ✕ L002 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3c7303ae375cfa2eec6a42871565a378.setIcon(icon_5f2ffa9f2c462ffeb4c54daf73db9b8f);
+            
+    
+            var marker_ee7e06dc0f5c95a7854a15313279158a = L.marker(
+                [40.7165, -73.9945],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_6e856883c65ca700c89a85d29a8e03eb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7437a2cd21fa985502e50fa21010883d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_df1f5447bab3cf2a2df942ee0fd92d23 = $(`<div id="html_df1f5447bab3cf2a2df942ee0fd92d23" style="width: 100.0%; height: 100.0%;">         <b>L003</b> — Downtown<br>         Building: Mixed-Use<br>         Capacity: 3,800 pkg/day<br>         Setup cost: $410,000<br>         Suitability: 0.88<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_7437a2cd21fa985502e50fa21010883d.setContent(html_df1f5447bab3cf2a2df942ee0fd92d23);
+            
+        
+
+        marker_ee7e06dc0f5c95a7854a15313279158a.bindPopup(popup_7437a2cd21fa985502e50fa21010883d)
+        ;
+
+        
+    
+    
+            marker_ee7e06dc0f5c95a7854a15313279158a.bindTooltip(
+                `<div>
+                     ✕ L003 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ee7e06dc0f5c95a7854a15313279158a.setIcon(icon_6e856883c65ca700c89a85d29a8e03eb);
+            
+    
+            var marker_cda736c3d13d24917f393d0f1473bad3 = L.marker(
+                [40.707, -73.9885],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_7dbe108ca85416069668de261726cd7b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e89eb6a71882a4fc32e3d0e2445d405 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_58671db783e90969d6f5a41568fa5341 = $(`<div id="html_58671db783e90969d6f5a41568fa5341" style="width: 100.0%; height: 100.0%;">         <b>L004</b> — East Side<br>         Building: Warehouse<br>         Capacity: 7,000 pkg/day<br>         Setup cost: $520,000<br>         Suitability: 0.91<br>         Zoning: Low<br>         <b style="color:green">✓ OPENED</b><br>         Assigned demand: 1,830 (26% util)         </div>`)[0];
+                popup_6e89eb6a71882a4fc32e3d0e2445d405.setContent(html_58671db783e90969d6f5a41568fa5341);
+            
+        
+
+        marker_cda736c3d13d24917f393d0f1473bad3.bindPopup(popup_6e89eb6a71882a4fc32e3d0e2445d405)
+        ;
+
+        
+    
+    
+            marker_cda736c3d13d24917f393d0f1473bad3.bindTooltip(
+                `<div>
+                     ★ L004 (OPEN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cda736c3d13d24917f393d0f1473bad3.setIcon(icon_7dbe108ca85416069668de261726cd7b);
+            
+    
+            var circle_b5484b2cd9a79d1bd4e71d0dcacb6b2f = L.circle(
+                [40.707, -73.9885],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 52.285714285714285, "stroke": true, "weight": 1.5}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_3ad5ca65cc17d69ede9b87c556c0019d = L.marker(
+                [40.709, -73.985],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_01ab006d74997a741d8aa40a8b06caae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0eb2955947b297c0f283f597aed45cf5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7c7ce7fabceb9a4ca439f3d50c3c33bf = $(`<div id="html_7c7ce7fabceb9a4ca439f3d50c3c33bf" style="width: 100.0%; height: 100.0%;">         <b>L005</b> — East Side<br>         Building: Industrial<br>         Capacity: 6,000 pkg/day<br>         Setup cost: $490,000<br>         Suitability: 0.87<br>         Zoning: Low<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_0eb2955947b297c0f283f597aed45cf5.setContent(html_7c7ce7fabceb9a4ca439f3d50c3c33bf);
+            
+        
+
+        marker_3ad5ca65cc17d69ede9b87c556c0019d.bindPopup(popup_0eb2955947b297c0f283f597aed45cf5)
+        ;
+
+        
+    
+    
+            marker_3ad5ca65cc17d69ede9b87c556c0019d.bindTooltip(
+                `<div>
+                     ✕ L005 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3ad5ca65cc17d69ede9b87c556c0019d.setIcon(icon_01ab006d74997a741d8aa40a8b06caae);
+            
+    
+            var marker_6dace7d587d7c756f23415bac4b51445 = L.marker(
+                [40.7195, -73.9828],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_64cb17a6dd729407e8831d227ede20f4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_33951bffc62726dc2d87259497e7676b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1014ab1ccb096d94b86c02547863fe1f = $(`<div id="html_1014ab1ccb096d94b86c02547863fe1f" style="width: 100.0%; height: 100.0%;">         <b>L006</b> — East Side<br>         Building: Retail Space<br>         Capacity: 2,100 pkg/day<br>         Setup cost: $290,000<br>         Suitability: 0.83<br>         Zoning: High<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_33951bffc62726dc2d87259497e7676b.setContent(html_1014ab1ccb096d94b86c02547863fe1f);
+            
+        
+
+        marker_6dace7d587d7c756f23415bac4b51445.bindPopup(popup_33951bffc62726dc2d87259497e7676b)
+        ;
+
+        
+    
+    
+            marker_6dace7d587d7c756f23415bac4b51445.bindTooltip(
+                `<div>
+                     ✕ L006 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6dace7d587d7c756f23415bac4b51445.setIcon(icon_64cb17a6dd729407e8831d227ede20f4);
+            
+    
+            var marker_ce9d74e67899246f434fea3ec006bb57 = L.marker(
+                [40.721, -73.998],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_d69cbfb908cf36bd696bb02463c7d4ff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c7f438ded50b06b8ce46681a2180c8f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_80b27902ec56f4b667e318e07fe294a5 = $(`<div id="html_80b27902ec56f4b667e318e07fe294a5" style="width: 100.0%; height: 100.0%;">         <b>L007</b> — West Side<br>         Building: Warehouse<br>         Capacity: 4,500 pkg/day<br>         Setup cost: $430,000<br>         Suitability: 0.86<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_7c7f438ded50b06b8ce46681a2180c8f.setContent(html_80b27902ec56f4b667e318e07fe294a5);
+            
+        
+
+        marker_ce9d74e67899246f434fea3ec006bb57.bindPopup(popup_7c7f438ded50b06b8ce46681a2180c8f)
+        ;
+
+        
+    
+    
+            marker_ce9d74e67899246f434fea3ec006bb57.bindTooltip(
+                `<div>
+                     ✕ L007 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce9d74e67899246f434fea3ec006bb57.setIcon(icon_d69cbfb908cf36bd696bb02463c7d4ff);
+            
+    
+            var marker_609b46e1ffb564aaeeb2014667a2b7a4 = L.marker(
+                [40.725, -73.9945],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_e57aa325bd03b494f01def180ea0a3e2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3d499a129fde99d89f3ebf9712122361 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_923904bbaf7500f52de83fc96b87fc41 = $(`<div id="html_923904bbaf7500f52de83fc96b87fc41" style="width: 100.0%; height: 100.0%;">         <b>L008</b> — West Side<br>         Building: Industrial<br>         Capacity: 6,200 pkg/day<br>         Setup cost: $510,000<br>         Suitability: 0.89<br>         Zoning: Low<br>         <b style="color:green">✓ OPENED</b><br>         Assigned demand: 1,610 (26% util)         </div>`)[0];
+                popup_3d499a129fde99d89f3ebf9712122361.setContent(html_923904bbaf7500f52de83fc96b87fc41);
+            
+        
+
+        marker_609b46e1ffb564aaeeb2014667a2b7a4.bindPopup(popup_3d499a129fde99d89f3ebf9712122361)
+        ;
+
+        
+    
+    
+            marker_609b46e1ffb564aaeeb2014667a2b7a4.bindTooltip(
+                `<div>
+                     ★ L008 (OPEN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_609b46e1ffb564aaeeb2014667a2b7a4.setIcon(icon_e57aa325bd03b494f01def180ea0a3e2);
+            
+    
+            var circle_66b20265c5b9c695d48a111bd80a32d5 = L.circle(
+                [40.725, -73.9945],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 51.935483870967744, "stroke": true, "weight": 1.5}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_94a03b2d5194de496966c7b706452d90 = L.marker(
+                [40.718, -74.0],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_3c906e2ddab1aa7bc2890f858a0781ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a9f0a637baf99aa11b2b7ba5b8be3e43 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_647a5c176773197d35bf5b6e2876b1fb = $(`<div id="html_647a5c176773197d35bf5b6e2876b1fb" style="width: 100.0%; height: 100.0%;">         <b>L009</b> — West Side<br>         Building: Office Space<br>         Capacity: 2,300 pkg/day<br>         Setup cost: $350,000<br>         Suitability: 0.82<br>         Zoning: High<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_a9f0a637baf99aa11b2b7ba5b8be3e43.setContent(html_647a5c176773197d35bf5b6e2876b1fb);
+            
+        
+
+        marker_94a03b2d5194de496966c7b706452d90.bindPopup(popup_a9f0a637baf99aa11b2b7ba5b8be3e43)
+        ;
+
+        
+    
+    
+            marker_94a03b2d5194de496966c7b706452d90.bindTooltip(
+                `<div>
+                     ✕ L009 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_94a03b2d5194de496966c7b706452d90.setIcon(icon_3c906e2ddab1aa7bc2890f858a0781ba);
+            
+    
+            var marker_08da3170779b5d5e11698150067b60e3 = L.marker(
+                [40.709, -74.0015],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_d4cb0146a38f71af0042f4a02468401a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1f25f46769c35bf89140cf4052a05b28 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8c693f7268e2fb82d6f7ec39b87d2005 = $(`<div id="html_8c693f7268e2fb82d6f7ec39b87d2005" style="width: 100.0%; height: 100.0%;">         <b>L010</b> — South District<br>         Building: Warehouse<br>         Capacity: 7,800 pkg/day<br>         Setup cost: $550,000<br>         Suitability: 0.93<br>         Zoning: Low<br>         <b style="color:green">✓ OPENED</b><br>         Assigned demand: 1,880 (24% util)         </div>`)[0];
+                popup_1f25f46769c35bf89140cf4052a05b28.setContent(html_8c693f7268e2fb82d6f7ec39b87d2005);
+            
+        
+
+        marker_08da3170779b5d5e11698150067b60e3.bindPopup(popup_1f25f46769c35bf89140cf4052a05b28)
+        ;
+
+        
+    
+    
+            marker_08da3170779b5d5e11698150067b60e3.bindTooltip(
+                `<div>
+                     ★ L010 (OPEN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_08da3170779b5d5e11698150067b60e3.setIcon(icon_d4cb0146a38f71af0042f4a02468401a);
+            
+    
+            var circle_2eb99ceec9492561131bbfc910f07fd4 = L.circle(
+                [40.709, -74.0015],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 48.205128205128204, "stroke": true, "weight": 1.5}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_fb168b8df04809e2a151ebb8bf9783f0 = L.marker(
+                [40.704, -73.998],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_f77b0483da645c1925a03cfeb3023001 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_98a968e90c8a3993e86fb1da09f12719 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c6dac32d425744ca2bc189c19673001a = $(`<div id="html_c6dac32d425744ca2bc189c19673001a" style="width: 100.0%; height: 100.0%;">         <b>L011</b> — South District<br>         Building: Industrial<br>         Capacity: 6,500 pkg/day<br>         Setup cost: $525,000<br>         Suitability: 0.9<br>         Zoning: Low<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_98a968e90c8a3993e86fb1da09f12719.setContent(html_c6dac32d425744ca2bc189c19673001a);
+            
+        
+
+        marker_fb168b8df04809e2a151ebb8bf9783f0.bindPopup(popup_98a968e90c8a3993e86fb1da09f12719)
+        ;
+
+        
+    
+    
+            marker_fb168b8df04809e2a151ebb8bf9783f0.bindTooltip(
+                `<div>
+                     ✕ L011 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fb168b8df04809e2a151ebb8bf9783f0.setIcon(icon_f77b0483da645c1925a03cfeb3023001);
+            
+    
+            var marker_e67da297fca79c9f73bd2e855afbd545 = L.marker(
+                [40.7065, -74.0],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_3193170fa6459bc68598537580ce5cf1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_18a5a12fb2a9ec8769b0e0822bf462d4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e85d6dc499f465bef933fe9bcbd5d866 = $(`<div id="html_e85d6dc499f465bef933fe9bcbd5d866" style="width: 100.0%; height: 100.0%;">         <b>L012</b> — South District<br>         Building: Mixed-Use<br>         Capacity: 3,400 pkg/day<br>         Setup cost: $380,000<br>         Suitability: 0.84<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_18a5a12fb2a9ec8769b0e0822bf462d4.setContent(html_e85d6dc499f465bef933fe9bcbd5d866);
+            
+        
+
+        marker_e67da297fca79c9f73bd2e855afbd545.bindPopup(popup_18a5a12fb2a9ec8769b0e0822bf462d4)
+        ;
+
+        
+    
+    
+            marker_e67da297fca79c9f73bd2e855afbd545.bindTooltip(
+                `<div>
+                     ✕ L012 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e67da297fca79c9f73bd2e855afbd545.setIcon(icon_3193170fa6459bc68598537580ce5cf1);
+            
+    
+            var marker_1e75431ccf48a9768cf309b09ec6208c = L.marker(
+                [40.73, -73.9848],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_37bc4ca5fbf4c28968171b6cfd333317 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dabc524fb5fcf782447fd871c341e3c5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_155330c8699988a7ee38a148c81aa12a = $(`<div id="html_155330c8699988a7ee38a148c81aa12a" style="width: 100.0%; height: 100.0%;">         <b>L013</b> — North District<br>         Building: Warehouse<br>         Capacity: 5,500 pkg/day<br>         Setup cost: $470,000<br>         Suitability: 0.88<br>         Zoning: Low<br>         <b style="color:green">✓ OPENED</b><br>         Assigned demand: 1,305 (24% util)         </div>`)[0];
+                popup_dabc524fb5fcf782447fd871c341e3c5.setContent(html_155330c8699988a7ee38a148c81aa12a);
+            
+        
+
+        marker_1e75431ccf48a9768cf309b09ec6208c.bindPopup(popup_dabc524fb5fcf782447fd871c341e3c5)
+        ;
+
+        
+    
+    
+            marker_1e75431ccf48a9768cf309b09ec6208c.bindTooltip(
+                `<div>
+                     ★ L013 (OPEN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1e75431ccf48a9768cf309b09ec6208c.setIcon(icon_37bc4ca5fbf4c28968171b6cfd333317);
+            
+    
+            var circle_8de7677e31a2d01d0cba63469fc29344 = L.circle(
+                [40.73, -73.9848],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 47.45454545454545, "stroke": true, "weight": 1.5}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_76a92ae63bcde616eec1fd589c3a5fcd = L.marker(
+                [40.734, -73.9878],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_69122c31379b363423ca62b83c2783ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9a2a6d010692909bf5c8598e29e6cb42 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2cc3cf63898f391b8a47913d1d4e30e8 = $(`<div id="html_2cc3cf63898f391b8a47913d1d4e30e8" style="width: 100.0%; height: 100.0%;">         <b>L014</b> — North District<br>         Building: Retail Space<br>         Capacity: 2,200 pkg/day<br>         Setup cost: $310,000<br>         Suitability: 0.81<br>         Zoning: High<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_9a2a6d010692909bf5c8598e29e6cb42.setContent(html_2cc3cf63898f391b8a47913d1d4e30e8);
+            
+        
+
+        marker_76a92ae63bcde616eec1fd589c3a5fcd.bindPopup(popup_9a2a6d010692909bf5c8598e29e6cb42)
+        ;
+
+        
+    
+    
+            marker_76a92ae63bcde616eec1fd589c3a5fcd.bindTooltip(
+                `<div>
+                     ✕ L014 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_76a92ae63bcde616eec1fd589c3a5fcd.setIcon(icon_69122c31379b363423ca62b83c2783ae);
+            
+    
+            var marker_118f587da48468b5a5ba47cb82b56541 = L.marker(
+                [40.728, -73.982],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_517dd72c68e284644de55a16fc9f43fd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b7c92d2fd3a81bfd4879f0e380f9672 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4befb050d7da559f63c690ef706ccf75 = $(`<div id="html_4befb050d7da559f63c690ef706ccf75" style="width: 100.0%; height: 100.0%;">         <b>L015</b> — North District<br>         Building: Mixed-Use<br>         Capacity: 3,600 pkg/day<br>         Setup cost: $400,000<br>         Suitability: 0.85<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_3b7c92d2fd3a81bfd4879f0e380f9672.setContent(html_4befb050d7da559f63c690ef706ccf75);
+            
+        
+
+        marker_118f587da48468b5a5ba47cb82b56541.bindPopup(popup_3b7c92d2fd3a81bfd4879f0e380f9672)
+        ;
+
+        
+    
+    
+            marker_118f587da48468b5a5ba47cb82b56541.bindTooltip(
+                `<div>
+                     ✕ L015 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_118f587da48468b5a5ba47cb82b56541.setIcon(icon_517dd72c68e284644de55a16fc9f43fd);
+            
+    
+            var marker_c379926fa2a27038454c391a11926270 = L.marker(
+                [40.72, -73.9757],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_f9911042da20cc242c7ea0fe0c1e32f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5d63262d53351ff655a3cc4f308eed3b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0abc1a3d07c6fcdbd1ca26dde85fd995 = $(`<div id="html_0abc1a3d07c6fcdbd1ca26dde85fd995" style="width: 100.0%; height: 100.0%;">         <b>L016</b> — East Side<br>         Building: Industrial<br>         Capacity: 6,000 pkg/day<br>         Setup cost: $500,000<br>         Suitability: 0.89<br>         Zoning: Low<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_5d63262d53351ff655a3cc4f308eed3b.setContent(html_0abc1a3d07c6fcdbd1ca26dde85fd995);
+            
+        
+
+        marker_c379926fa2a27038454c391a11926270.bindPopup(popup_5d63262d53351ff655a3cc4f308eed3b)
+        ;
+
+        
+    
+    
+            marker_c379926fa2a27038454c391a11926270.bindTooltip(
+                `<div>
+                     ✕ L016 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c379926fa2a27038454c391a11926270.setIcon(icon_f9911042da20cc242c7ea0fe0c1e32f6);
+            
+    
+            var marker_5232f79f2df794842d2fe7ffac87d3df = L.marker(
+                [40.715, -74.0],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_b8b29f12c5d7507b4c7990ce1f7de74d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_606ef3d9dc058065e1eb41fa37e34f63 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_88aa912e06c26c7b805c6961a8b808d1 = $(`<div id="html_88aa912e06c26c7b805c6961a8b808d1" style="width: 100.0%; height: 100.0%;">         <b>L017</b> — West Side<br>         Building: Warehouse<br>         Capacity: 4,800 pkg/day<br>         Setup cost: $450,000<br>         Suitability: 0.87<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_606ef3d9dc058065e1eb41fa37e34f63.setContent(html_88aa912e06c26c7b805c6961a8b808d1);
+            
+        
+
+        marker_5232f79f2df794842d2fe7ffac87d3df.bindPopup(popup_606ef3d9dc058065e1eb41fa37e34f63)
+        ;
+
+        
+    
+    
+            marker_5232f79f2df794842d2fe7ffac87d3df.bindTooltip(
+                `<div>
+                     ✕ L017 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5232f79f2df794842d2fe7ffac87d3df.setIcon(icon_b8b29f12c5d7507b4c7990ce1f7de74d);
+            
+    
+            var marker_b0d0249edcd5213f80bbba5bbda01c2c = L.marker(
+                [40.702, -73.9798],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_81adfd5de6fdaf13d4df18fa900586b4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f7857efa3e7baaadb8ff38122288ee26 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e10d364a112c7d34aa382b3c9327da5d = $(`<div id="html_e10d364a112c7d34aa382b3c9327da5d" style="width: 100.0%; height: 100.0%;">         <b>L018</b> — South District<br>         Building: Office Space<br>         Capacity: 2,400 pkg/day<br>         Setup cost: $360,000<br>         Suitability: 0.8<br>         Zoning: High<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_f7857efa3e7baaadb8ff38122288ee26.setContent(html_e10d364a112c7d34aa382b3c9327da5d);
+            
+        
+
+        marker_b0d0249edcd5213f80bbba5bbda01c2c.bindPopup(popup_f7857efa3e7baaadb8ff38122288ee26)
+        ;
+
+        
+    
+    
+            marker_b0d0249edcd5213f80bbba5bbda01c2c.bindTooltip(
+                `<div>
+                     ✕ L018 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b0d0249edcd5213f80bbba5bbda01c2c.setIcon(icon_81adfd5de6fdaf13d4df18fa900586b4);
+            
+    
+            var marker_5c614cc500e9388fcb8b5992384ccac0 = L.marker(
+                [40.738, -73.99],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_71372d3fdca5f7986723561b40bcee47 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a25eb907f6684379f137859320008881 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f21d1311190acd3597cfdd75321d88ae = $(`<div id="html_f21d1311190acd3597cfdd75321d88ae" style="width: 100.0%; height: 100.0%;">         <b>L019</b> — North District<br>         Building: Warehouse<br>         Capacity: 7,200 pkg/day<br>         Setup cost: $530,000<br>         Suitability: 0.92<br>         Zoning: Low<br>         <b style="color:green">✓ OPENED</b><br>         Assigned demand: 890 (12% util)         </div>`)[0];
+                popup_a25eb907f6684379f137859320008881.setContent(html_f21d1311190acd3597cfdd75321d88ae);
+            
+        
+
+        marker_5c614cc500e9388fcb8b5992384ccac0.bindPopup(popup_a25eb907f6684379f137859320008881)
+        ;
+
+        
+    
+    
+            marker_5c614cc500e9388fcb8b5992384ccac0.bindTooltip(
+                `<div>
+                     ★ L019 (OPEN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5c614cc500e9388fcb8b5992384ccac0.setIcon(icon_71372d3fdca5f7986723561b40bcee47);
+            
+    
+            var circle_a229ad8dd6929363543a0c979fe3e2e7 = L.circle(
+                [40.738, -73.99],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.72222222222222, "stroke": true, "weight": 1.5}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var marker_d56956bab93df5d2d66207f3280089c2 = L.marker(
+                [40.722, -74.0005],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_717b68827014483f3efb58f434b10106 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b3d4c3b46a05537b0b78e2236d8d248b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_482c46018f5dac7d429a1422ef909928 = $(`<div id="html_482c46018f5dac7d429a1422ef909928" style="width: 100.0%; height: 100.0%;">         <b>L020</b> — Central<br>         Building: Mixed-Use<br>         Capacity: 3,500 pkg/day<br>         Setup cost: $395,000<br>         Suitability: 0.86<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_b3d4c3b46a05537b0b78e2236d8d248b.setContent(html_482c46018f5dac7d429a1422ef909928);
+            
+        
+
+        marker_d56956bab93df5d2d66207f3280089c2.bindPopup(popup_b3d4c3b46a05537b0b78e2236d8d248b)
+        ;
+
+        
+    
+    
+            marker_d56956bab93df5d2d66207f3280089c2.bindTooltip(
+                `<div>
+                     ✕ L020 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d56956bab93df5d2d66207f3280089c2.setIcon(icon_717b68827014483f3efb58f434b10106);
+            
+    
+            var marker_e2a6ea7885b9d232289fde0962e639bd = L.marker(
+                [40.711, -73.9777],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_edaa5f04eddad954cb9df92e062e4e5b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_380a4fc6edb74ec2db373b7d900f94b3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_290d5493a6afec597d1508edd4974632 = $(`<div id="html_290d5493a6afec597d1508edd4974632" style="width: 100.0%; height: 100.0%;">         <b>L021</b> — East Side<br>         Building: Retail Space<br>         Capacity: 2,000 pkg/day<br>         Setup cost: $285,000<br>         Suitability: 0.82<br>         Zoning: High<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_380a4fc6edb74ec2db373b7d900f94b3.setContent(html_290d5493a6afec597d1508edd4974632);
+            
+        
+
+        marker_e2a6ea7885b9d232289fde0962e639bd.bindPopup(popup_380a4fc6edb74ec2db373b7d900f94b3)
+        ;
+
+        
+    
+    
+            marker_e2a6ea7885b9d232289fde0962e639bd.bindTooltip(
+                `<div>
+                     ✕ L021 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e2a6ea7885b9d232289fde0962e639bd.setIcon(icon_edaa5f04eddad954cb9df92e062e4e5b);
+            
+    
+            var marker_17b95799a480e0738a0258d1f71f54bb = L.marker(
+                [40.733, -73.995],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_ef34a9268f18308b45ddfff468601bc7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bd2a2d0e1c1b565dd358ee245b6519d0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_628015966be35a62fa91246ae568af09 = $(`<div id="html_628015966be35a62fa91246ae568af09" style="width: 100.0%; height: 100.0%;">         <b>L022</b> — North District<br>         Building: Industrial<br>         Capacity: 5,700 pkg/day<br>         Setup cost: $485,000<br>         Suitability: 0.88<br>         Zoning: Low<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_bd2a2d0e1c1b565dd358ee245b6519d0.setContent(html_628015966be35a62fa91246ae568af09);
+            
+        
+
+        marker_17b95799a480e0738a0258d1f71f54bb.bindPopup(popup_bd2a2d0e1c1b565dd358ee245b6519d0)
+        ;
+
+        
+    
+    
+            marker_17b95799a480e0738a0258d1f71f54bb.bindTooltip(
+                `<div>
+                     ✕ L022 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_17b95799a480e0738a0258d1f71f54bb.setIcon(icon_ef34a9268f18308b45ddfff468601bc7);
+            
+    
+            var marker_b57e02c2529670c087295866874b10f8 = L.marker(
+                [40.703, -74.004],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_522237e00014f48a787c62a3b7a9b10f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0ad82242b3622b26ef72420070b862e4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a4bd407fa73893b9ab3033e989444201 = $(`<div id="html_a4bd407fa73893b9ab3033e989444201" style="width: 100.0%; height: 100.0%;">         <b>L023</b> — South District<br>         Building: Warehouse<br>         Capacity: 6,800 pkg/day<br>         Setup cost: $540,000<br>         Suitability: 0.91<br>         Zoning: Low<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_0ad82242b3622b26ef72420070b862e4.setContent(html_a4bd407fa73893b9ab3033e989444201);
+            
+        
+
+        marker_b57e02c2529670c087295866874b10f8.bindPopup(popup_0ad82242b3622b26ef72420070b862e4)
+        ;
+
+        
+    
+    
+            marker_b57e02c2529670c087295866874b10f8.bindTooltip(
+                `<div>
+                     ✕ L023 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b57e02c2529670c087295866874b10f8.setIcon(icon_522237e00014f48a787c62a3b7a9b10f);
+            
+    
+            var marker_b14dd0c42af17dd42072474f9b6fe75e = L.marker(
+                [40.726, -73.9995],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_a32e760b13ad9d987aab49d347556ec4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bfc4c550a88cf0a8718db9f5902749be = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2761bcba8e5fac99ea3db232bfdc9a8a = $(`<div id="html_2761bcba8e5fac99ea3db232bfdc9a8a" style="width: 100.0%; height: 100.0%;">         <b>L024</b> — West Side<br>         Building: Mixed-Use<br>         Capacity: 3,200 pkg/day<br>         Setup cost: $370,000<br>         Suitability: 0.84<br>         Zoning: Moderate<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_bfc4c550a88cf0a8718db9f5902749be.setContent(html_2761bcba8e5fac99ea3db232bfdc9a8a);
+            
+        
+
+        marker_b14dd0c42af17dd42072474f9b6fe75e.bindPopup(popup_bfc4c550a88cf0a8718db9f5902749be)
+        ;
+
+        
+    
+    
+            marker_b14dd0c42af17dd42072474f9b6fe75e.bindTooltip(
+                `<div>
+                     ✕ L024 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b14dd0c42af17dd42072474f9b6fe75e.setIcon(icon_a32e760b13ad9d987aab49d347556ec4);
+            
+    
+            var marker_098ed299288b18f7893f662edf8a860a = L.marker(
+                [40.717, -73.9888],
+                {
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var icon_6c9660451b638dce09aedef24d8b6e06 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "times",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ed83bc2d8afff7e51ff8715cece0f67d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_75e32e427d7b567a2d6e0ea5276d89b7 = $(`<div id="html_75e32e427d7b567a2d6e0ea5276d89b7" style="width: 100.0%; height: 100.0%;">         <b>L025</b> — Central<br>         Building: Office Space<br>         Capacity: 2,100 pkg/day<br>         Setup cost: $320,000<br>         Suitability: 0.79<br>         Zoning: High<br>         <span style="color:#999">Not selected</span><br>                  </div>`)[0];
+                popup_ed83bc2d8afff7e51ff8715cece0f67d.setContent(html_75e32e427d7b567a2d6e0ea5276d89b7);
+            
+        
+
+        marker_098ed299288b18f7893f662edf8a860a.bindPopup(popup_ed83bc2d8afff7e51ff8715cece0f67d)
+        ;
+
+        
+    
+    
+            marker_098ed299288b18f7893f662edf8a860a.bindTooltip(
+                `<div>
+                     ✕ L025 (candidate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_098ed299288b18f7893f662edf8a860a.setIcon(icon_6c9660451b638dce09aedef24d8b6e06);
+            
+    
+            var circle_marker_1ba4acb94d7a7e20c137141270e1380d = L.circleMarker(
+                [40.7129, -73.9958],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C7BB6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_342a2dbe4cee6de7aba3f12c72eefee6 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_39e1380cc5cce103a4205e459d249108 = $(`<div id="html_39e1380cc5cce103a4205e459d249108" style="width: 100.0%; height: 100.0%;">         <b>Z001</b> — Downtown<br>         Daily demand: 350 pkg<br>         Priority delivery: 42%<br>         Delivery difficulty: 0.65<br>         Time window: 8:00 – 20:00<br>         Emission cap: 120 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $5.0         </div>`)[0];
+                popup_342a2dbe4cee6de7aba3f12c72eefee6.setContent(html_39e1380cc5cce103a4205e459d249108);
+            
+        
+
+        circle_marker_1ba4acb94d7a7e20c137141270e1380d.bindPopup(popup_342a2dbe4cee6de7aba3f12c72eefee6)
+        ;
+
+        
+    
+    
+            circle_marker_1ba4acb94d7a7e20c137141270e1380d.bindTooltip(
+                `<div>
+                     Z001: 350 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c6948ef395075c568b13e51f4f3e597 = L.circleMarker(
+                [40.7145, -73.998],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C7BB6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.5, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_f3f1286640ba85fbfa6a667ecb8afe19 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5333b026b603684657a9caad65932081 = $(`<div id="html_5333b026b603684657a9caad65932081" style="width: 100.0%; height: 100.0%;">         <b>Z002</b> — Downtown<br>         Daily demand: 325 pkg<br>         Priority delivery: 38%<br>         Delivery difficulty: 0.7<br>         Time window: 9:00 – 21:00<br>         Emission cap: 120 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $5.0         </div>`)[0];
+                popup_f3f1286640ba85fbfa6a667ecb8afe19.setContent(html_5333b026b603684657a9caad65932081);
+            
+        
+
+        circle_marker_5c6948ef395075c568b13e51f4f3e597.bindPopup(popup_f3f1286640ba85fbfa6a667ecb8afe19)
+        ;
+
+        
+    
+    
+            circle_marker_5c6948ef395075c568b13e51f4f3e597.bindTooltip(
+                `<div>
+                     Z002: 325 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d28444e05668d1de4916c75e09d673af = L.circleMarker(
+                [40.7168, -73.9945],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C7BB6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.2, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_d74b111fb65ff57c5c5ddf894ac430d2 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b4c09f2407a4069c87cde6e1f62d91fe = $(`<div id="html_b4c09f2407a4069c87cde6e1f62d91fe" style="width: 100.0%; height: 100.0%;">         <b>Z003</b> — Downtown<br>         Daily demand: 310 pkg<br>         Priority delivery: 45%<br>         Delivery difficulty: 0.68<br>         Time window: 8:00 – 22:00<br>         Emission cap: 120 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $5.0         </div>`)[0];
+                popup_d74b111fb65ff57c5c5ddf894ac430d2.setContent(html_b4c09f2407a4069c87cde6e1f62d91fe);
+            
+        
+
+        circle_marker_d28444e05668d1de4916c75e09d673af.bindPopup(popup_d74b111fb65ff57c5c5ddf894ac430d2)
+        ;
+
+        
+    
+    
+            circle_marker_d28444e05668d1de4916c75e09d673af.bindTooltip(
+                `<div>
+                     Z003: 310 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23b2d2ba1760df4a2e6d77148341a8ce = L.circleMarker(
+                [40.7072, -73.9882],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.6, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_69dbc9e281ab5133e5cc9b21dd87ea55 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3e05a5ff6183ca301e79a0e4d073c0a2 = $(`<div id="html_3e05a5ff6183ca301e79a0e4d073c0a2" style="width: 100.0%; height: 100.0%;">         <b>Z004</b> — East Side<br>         Daily demand: 280 pkg<br>         Priority delivery: 32%<br>         Delivery difficulty: 0.55<br>         Time window: 9:00 – 20:00<br>         Emission cap: 180 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.5         </div>`)[0];
+                popup_69dbc9e281ab5133e5cc9b21dd87ea55.setContent(html_3e05a5ff6183ca301e79a0e4d073c0a2);
+            
+        
+
+        circle_marker_23b2d2ba1760df4a2e6d77148341a8ce.bindPopup(popup_69dbc9e281ab5133e5cc9b21dd87ea55)
+        ;
+
+        
+    
+    
+            circle_marker_23b2d2ba1760df4a2e6d77148341a8ce.bindTooltip(
+                `<div>
+                     Z004: 280 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_52beab1391a6443bde98c4132d7a5031 = L.circleMarker(
+                [40.7092, -73.9848],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.9, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_f129bc8950a506fc85f56d430c372548 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d92358704c9858ba5b1bbbbbda2ae19f = $(`<div id="html_d92358704c9858ba5b1bbbbbda2ae19f" style="width: 100.0%; height: 100.0%;">         <b>Z005</b> — East Side<br>         Daily demand: 295 pkg<br>         Priority delivery: 30%<br>         Delivery difficulty: 0.52<br>         Time window: 10:00 – 19:00<br>         Emission cap: 180 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.5         </div>`)[0];
+                popup_f129bc8950a506fc85f56d430c372548.setContent(html_d92358704c9858ba5b1bbbbbda2ae19f);
+            
+        
+
+        circle_marker_52beab1391a6443bde98c4132d7a5031.bindPopup(popup_f129bc8950a506fc85f56d430c372548)
+        ;
+
+        
+    
+    
+            circle_marker_52beab1391a6443bde98c4132d7a5031.bindTooltip(
+                `<div>
+                     Z005: 295 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0afb91b945f5eacd027abe40c8818fe4 = L.circleMarker(
+                [40.7198, -73.9825],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_0997aabdf5cd6f63903b58ea1287a59d = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f924c9a3c3c06b65a8a10c0d1d19391a = $(`<div id="html_f924c9a3c3c06b65a8a10c0d1d19391a" style="width: 100.0%; height: 100.0%;">         <b>Z006</b> — East Side<br>         Daily demand: 270 pkg<br>         Priority delivery: 28%<br>         Delivery difficulty: 0.57<br>         Time window: 9:00 – 18:00<br>         Emission cap: 180 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.5         </div>`)[0];
+                popup_0997aabdf5cd6f63903b58ea1287a59d.setContent(html_f924c9a3c3c06b65a8a10c0d1d19391a);
+            
+        
+
+        circle_marker_0afb91b945f5eacd027abe40c8818fe4.bindPopup(popup_0997aabdf5cd6f63903b58ea1287a59d)
+        ;
+
+        
+    
+    
+            circle_marker_0afb91b945f5eacd027abe40c8818fe4.bindTooltip(
+                `<div>
+                     Z006: 270 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8b40765b510d48f09bed819d50a296d = L.circleMarker(
+                [40.7213, -73.998],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_8ff7d36babd6d067a59e9ac0bc7cd80a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_4063589abcc3829a2d836bbf26216be6 = $(`<div id="html_4063589abcc3829a2d836bbf26216be6" style="width: 100.0%; height: 100.0%;">         <b>Z007</b> — West Side<br>         Daily demand: 260 pkg<br>         Priority delivery: 35%<br>         Delivery difficulty: 0.62<br>         Time window: 8:00 – 19:00<br>         Emission cap: 150 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $3.5         </div>`)[0];
+                popup_8ff7d36babd6d067a59e9ac0bc7cd80a.setContent(html_4063589abcc3829a2d836bbf26216be6);
+            
+        
+
+        circle_marker_d8b40765b510d48f09bed819d50a296d.bindPopup(popup_8ff7d36babd6d067a59e9ac0bc7cd80a)
+        ;
+
+        
+    
+    
+            circle_marker_d8b40765b510d48f09bed819d50a296d.bindTooltip(
+                `<div>
+                     Z007: 260 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33f95c73c82ac7a750903b211e538f66 = L.circleMarker(
+                [40.7252, -73.9945],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_12afe1a8c441332e814d2745632e3b2a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6bd071f557604a5c8fcf6a49c8028a13 = $(`<div id="html_6bd071f557604a5c8fcf6a49c8028a13" style="width: 100.0%; height: 100.0%;">         <b>Z008</b> — West Side<br>         Daily demand: 275 pkg<br>         Priority delivery: 40%<br>         Delivery difficulty: 0.6<br>         Time window: 9:00 – 20:00<br>         Emission cap: 150 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $3.5         </div>`)[0];
+                popup_12afe1a8c441332e814d2745632e3b2a.setContent(html_6bd071f557604a5c8fcf6a49c8028a13);
+            
+        
+
+        circle_marker_33f95c73c82ac7a750903b211e538f66.bindPopup(popup_12afe1a8c441332e814d2745632e3b2a)
+        ;
+
+        
+    
+    
+            circle_marker_33f95c73c82ac7a750903b211e538f66.bindTooltip(
+                `<div>
+                     Z008: 275 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b72a6f8b9cb6960956d5d8ceeaca7819 = L.circleMarker(
+                [40.7183, -74.0],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_c7fae3fc5c7d8c0e7c330d289828d102 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b495e81affc71846581c67b5374618ed = $(`<div id="html_b495e81affc71846581c67b5374618ed" style="width: 100.0%; height: 100.0%;">         <b>Z009</b> — West Side<br>         Daily demand: 240 pkg<br>         Priority delivery: 36%<br>         Delivery difficulty: 0.63<br>         Time window: 10:00 – 18:00<br>         Emission cap: 150 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $3.5         </div>`)[0];
+                popup_c7fae3fc5c7d8c0e7c330d289828d102.setContent(html_b495e81affc71846581c67b5374618ed);
+            
+        
+
+        circle_marker_b72a6f8b9cb6960956d5d8ceeaca7819.bindPopup(popup_c7fae3fc5c7d8c0e7c330d289828d102)
+        ;
+
+        
+    
+    
+            circle_marker_b72a6f8b9cb6960956d5d8ceeaca7819.bindTooltip(
+                `<div>
+                     Z009: 240 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a83e2b6f6f83da9735c21e29d78098fa = L.circleMarker(
+                [40.7093, -74.0015],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.1, "stroke": true, "weight": 1}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_d89cd6794f977b938c1fa8c20795ea42 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6bdd35849aed8cf077f570bbe879d549 = $(`<div id="html_6bdd35849aed8cf077f570bbe879d549" style="width: 100.0%; height: 100.0%;">         <b>Z010</b> — South District<br>         Daily demand: 305 pkg<br>         Priority delivery: 25%<br>         Delivery difficulty: 0.48<br>         Time window: 8:00 – 17:00<br>         Emission cap: 200 kg/day<br>         No LEZ restriction<br>         Congestion charge: $0.0         </div>`)[0];
+                popup_d89cd6794f977b938c1fa8c20795ea42.setContent(html_6bdd35849aed8cf077f570bbe879d549);
+            
+        
+
+        circle_marker_a83e2b6f6f83da9735c21e29d78098fa.bindPopup(popup_d89cd6794f977b938c1fa8c20795ea42)
+        ;
+
+        
+    
+    
+            circle_marker_a83e2b6f6f83da9735c21e29d78098fa.bindTooltip(
+                `<div>
+                     Z010: 305 pkg/day
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bec0e980543febdba360b435265c321c = L.circleMarker(
+                [40.7042, -73.998],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.8, "stroke": true, "weight": 1}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_36efb345c3d8241b6826330d10c91cd1 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6744bac6b0a4a211d4b7e0bd0364b58f = $(`<div id="html_6744bac6b0a4a211d4b7e0bd0364b58f" style="width: 100.0%; height: 100.0%;">         <b>Z011</b> — South District<br>         Daily demand: 290 pkg<br>         Priority delivery: 22%<br>         Delivery difficulty: 0.45<br>         Time window: 9:00 – 18:00<br>         Emission cap: 200 kg/day<br>         No LEZ restriction<br>         Congestion charge: $0.0         </div>`)[0];
+                popup_36efb345c3d8241b6826330d10c91cd1.setContent(html_6744bac6b0a4a211d4b7e0bd0364b58f);
+            
+        
+
+        circle_marker_bec0e980543febdba360b435265c321c.bindPopup(popup_36efb345c3d8241b6826330d10c91cd1)
+        ;
+
+        
+    
+    
+            circle_marker_bec0e980543febdba360b435265c321c.bindTooltip(
+                `<div>
+                     Z011: 290 pkg/day
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d2eb73e7058ee928f801b8d9f1d1678 = L.circleMarker(
+                [40.7067, -74.0],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7, "stroke": true, "weight": 1}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_b344b4ebf78f769dbc2ff03e4d9b67ef = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f16317d84ea3e5489ca75a515e4da81c = $(`<div id="html_f16317d84ea3e5489ca75a515e4da81c" style="width: 100.0%; height: 100.0%;">         <b>Z012</b> — South District<br>         Daily demand: 285 pkg<br>         Priority delivery: 26%<br>         Delivery difficulty: 0.47<br>         Time window: 10:00 – 19:00<br>         Emission cap: 200 kg/day<br>         No LEZ restriction<br>         Congestion charge: $0.0         </div>`)[0];
+                popup_b344b4ebf78f769dbc2ff03e4d9b67ef.setContent(html_f16317d84ea3e5489ca75a515e4da81c);
+            
+        
+
+        circle_marker_7d2eb73e7058ee928f801b8d9f1d1678.bindPopup(popup_b344b4ebf78f769dbc2ff03e4d9b67ef)
+        ;
+
+        
+    
+    
+            circle_marker_7d2eb73e7058ee928f801b8d9f1d1678.bindTooltip(
+                `<div>
+                     Z012: 285 pkg/day
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ad31db059c8bcb4f73d660342d7edc0 = L.circleMarker(
+                [40.7303, -73.9848],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.3, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_d2f4bf5597e71253333a6ac4694fede2 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d0cae3563824e4b6d19582d20aed86dd = $(`<div id="html_d0cae3563824e4b6d19582d20aed86dd" style="width: 100.0%; height: 100.0%;">         <b>Z013</b> — North District<br>         Daily demand: 265 pkg<br>         Priority delivery: 34%<br>         Delivery difficulty: 0.58<br>         Time window: 9:00 – 20:00<br>         Emission cap: 170 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.0         </div>`)[0];
+                popup_d2f4bf5597e71253333a6ac4694fede2.setContent(html_d0cae3563824e4b6d19582d20aed86dd);
+            
+        
+
+        circle_marker_7ad31db059c8bcb4f73d660342d7edc0.bindPopup(popup_d2f4bf5597e71253333a6ac4694fede2)
+        ;
+
+        
+    
+    
+            circle_marker_7ad31db059c8bcb4f73d660342d7edc0.bindTooltip(
+                `<div>
+                     Z013: 265 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80edd8afe0502fbebd5c06257e879bc8 = L.circleMarker(
+                [40.7342, -73.9878],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_4995d16f6767467ac2ca63303cc571b2 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_8550c695d2068f97b67622d6cecec2f0 = $(`<div id="html_8550c695d2068f97b67622d6cecec2f0" style="width: 100.0%; height: 100.0%;">         <b>Z014</b> — North District<br>         Daily demand: 250 pkg<br>         Priority delivery: 38%<br>         Delivery difficulty: 0.65<br>         Time window: 8:00 – 21:00<br>         Emission cap: 170 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.0         </div>`)[0];
+                popup_4995d16f6767467ac2ca63303cc571b2.setContent(html_8550c695d2068f97b67622d6cecec2f0);
+            
+        
+
+        circle_marker_80edd8afe0502fbebd5c06257e879bc8.bindPopup(popup_4995d16f6767467ac2ca63303cc571b2)
+        ;
+
+        
+    
+    
+            circle_marker_80edd8afe0502fbebd5c06257e879bc8.bindTooltip(
+                `<div>
+                     Z014: 250 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ed76b18629ffc941a29eac5386840e7 = L.circleMarker(
+                [40.7283, -73.9818],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_080c3224d6c2050a5602f5d960ba2a9e = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c234a18a2283980632f39077875a943c = $(`<div id="html_c234a18a2283980632f39077875a943c" style="width: 100.0%; height: 100.0%;">         <b>Z015</b> — North District<br>         Daily demand: 245 pkg<br>         Priority delivery: 32%<br>         Delivery difficulty: 0.59<br>         Time window: 9:00 – 19:00<br>         Emission cap: 170 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.0         </div>`)[0];
+                popup_080c3224d6c2050a5602f5d960ba2a9e.setContent(html_c234a18a2283980632f39077875a943c);
+            
+        
+
+        circle_marker_3ed76b18629ffc941a29eac5386840e7.bindPopup(popup_080c3224d6c2050a5602f5d960ba2a9e)
+        ;
+
+        
+    
+    
+            circle_marker_3ed76b18629ffc941a29eac5386840e7.bindTooltip(
+                `<div>
+                     Z015: 245 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_75067d32ca5d5722b50e1bbc316b859e = L.circleMarker(
+                [40.7202, -73.9757],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_e67d07e0e3f125902bd71e5456c93da6 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_0cce3c29f03fc06b7c35bed62af03011 = $(`<div id="html_0cce3c29f03fc06b7c35bed62af03011" style="width: 100.0%; height: 100.0%;">         <b>Z016</b> — East Side<br>         Daily demand: 285 pkg<br>         Priority delivery: 29%<br>         Delivery difficulty: 0.54<br>         Time window: 8:00 – 18:00<br>         Emission cap: 180 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.5         </div>`)[0];
+                popup_e67d07e0e3f125902bd71e5456c93da6.setContent(html_0cce3c29f03fc06b7c35bed62af03011);
+            
+        
+
+        circle_marker_75067d32ca5d5722b50e1bbc316b859e.bindPopup(popup_e67d07e0e3f125902bd71e5456c93da6)
+        ;
+
+        
+    
+    
+            circle_marker_75067d32ca5d5722b50e1bbc316b859e.bindTooltip(
+                `<div>
+                     Z016: 285 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8efd32ae6ccfecbe20d44ee0211a85e = L.circleMarker(
+                [40.7153, -74.0],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.3, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_02e79948991edf7fcc31e61c97e090b7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3deeb30cd4b2af6946d3acc4c571100b = $(`<div id="html_3deeb30cd4b2af6946d3acc4c571100b" style="width: 100.0%; height: 100.0%;">         <b>Z017</b> — West Side<br>         Daily demand: 265 pkg<br>         Priority delivery: 33%<br>         Delivery difficulty: 0.61<br>         Time window: 9:00 – 19:00<br>         Emission cap: 150 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $3.5         </div>`)[0];
+                popup_02e79948991edf7fcc31e61c97e090b7.setContent(html_3deeb30cd4b2af6946d3acc4c571100b);
+            
+        
+
+        circle_marker_c8efd32ae6ccfecbe20d44ee0211a85e.bindPopup(popup_02e79948991edf7fcc31e61c97e090b7)
+        ;
+
+        
+    
+    
+            circle_marker_c8efd32ae6ccfecbe20d44ee0211a85e.bindTooltip(
+                `<div>
+                     Z017: 265 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_387b37d867c94324e22c6aa4d74c8450 = L.circleMarker(
+                [40.7022, -73.9798],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 1}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_81484dbfe78ddeabe2477eb06a91f407 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_06cbc241a611d8edd86e7dee0a48a5b7 = $(`<div id="html_06cbc241a611d8edd86e7dee0a48a5b7" style="width: 100.0%; height: 100.0%;">         <b>Z018</b> — South District<br>         Daily demand: 300 pkg<br>         Priority delivery: 24%<br>         Delivery difficulty: 0.46<br>         Time window: 10:00 – 17:00<br>         Emission cap: 200 kg/day<br>         No LEZ restriction<br>         Congestion charge: $0.0         </div>`)[0];
+                popup_81484dbfe78ddeabe2477eb06a91f407.setContent(html_06cbc241a611d8edd86e7dee0a48a5b7);
+            
+        
+
+        circle_marker_387b37d867c94324e22c6aa4d74c8450.bindPopup(popup_81484dbfe78ddeabe2477eb06a91f407)
+        ;
+
+        
+    
+    
+            circle_marker_387b37d867c94324e22c6aa4d74c8450.bindTooltip(
+                `<div>
+                     Z018: 300 pkg/day
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5dd5b5164e20a42a2c1b6517d0dc8d88 = L.circleMarker(
+                [40.7383, -73.99],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.1, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_afe06ec58b9ba5b8beef4208a5bee9b4 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_0a1794074775b7c260fec5565755f960 = $(`<div id="html_0a1794074775b7c260fec5565755f960" style="width: 100.0%; height: 100.0%;">         <b>Z019</b> — North District<br>         Daily demand: 255 pkg<br>         Priority delivery: 36%<br>         Delivery difficulty: 0.64<br>         Time window: 9:00 – 20:00<br>         Emission cap: 170 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.0         </div>`)[0];
+                popup_afe06ec58b9ba5b8beef4208a5bee9b4.setContent(html_0a1794074775b7c260fec5565755f960);
+            
+        
+
+        circle_marker_5dd5b5164e20a42a2c1b6517d0dc8d88.bindPopup(popup_afe06ec58b9ba5b8beef4208a5bee9b4)
+        ;
+
+        
+    
+    
+            circle_marker_5dd5b5164e20a42a2c1b6517d0dc8d88.bindTooltip(
+                `<div>
+                     Z019: 255 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e27dfb7f7bb6febef1c34939f35bfe0 = L.circleMarker(
+                [40.7223, -74.0005],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F46D43", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_8e1cdad7534df1e607692b21d7bce281 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_7eb069447fecb8347a6385aa37735f12 = $(`<div id="html_7eb069447fecb8347a6385aa37735f12" style="width: 100.0%; height: 100.0%;">         <b>Z020</b> — Central<br>         Daily demand: 315 pkg<br>         Priority delivery: 42%<br>         Delivery difficulty: 0.66<br>         Time window: 8:00 – 21:00<br>         Emission cap: 130 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $4.5         </div>`)[0];
+                popup_8e1cdad7534df1e607692b21d7bce281.setContent(html_7eb069447fecb8347a6385aa37735f12);
+            
+        
+
+        circle_marker_0e27dfb7f7bb6febef1c34939f35bfe0.bindPopup(popup_8e1cdad7534df1e607692b21d7bce281)
+        ;
+
+        
+    
+    
+            circle_marker_0e27dfb7f7bb6febef1c34939f35bfe0.bindTooltip(
+                `<div>
+                     Z020: 315 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e474036769c76448a74a8e299e28741 = L.circleMarker(
+                [40.7113, -73.9777],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.6, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_7f2f6810a502a49405339c4d64f2f3a7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1b0359316060e6d71f52662a24c15607 = $(`<div id="html_1b0359316060e6d71f52662a24c15607" style="width: 100.0%; height: 100.0%;">         <b>Z021</b> — East Side<br>         Daily demand: 280 pkg<br>         Priority delivery: 31%<br>         Delivery difficulty: 0.56<br>         Time window: 9:00 – 19:00<br>         Emission cap: 180 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.5         </div>`)[0];
+                popup_7f2f6810a502a49405339c4d64f2f3a7.setContent(html_1b0359316060e6d71f52662a24c15607);
+            
+        
+
+        circle_marker_9e474036769c76448a74a8e299e28741.bindPopup(popup_7f2f6810a502a49405339c4d64f2f3a7)
+        ;
+
+        
+    
+    
+            circle_marker_9e474036769c76448a74a8e299e28741.bindTooltip(
+                `<div>
+                     Z021: 280 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ea4b1c594a06f501c24497303954580 = L.circleMarker(
+                [40.7333, -73.995],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_edd5867a856f1cb426206474e2f68ecd = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e6adbf7aaf18598a56a987375af714b2 = $(`<div id="html_e6adbf7aaf18598a56a987375af714b2" style="width: 100.0%; height: 100.0%;">         <b>Z022</b> — North District<br>         Daily demand: 260 pkg<br>         Priority delivery: 35%<br>         Delivery difficulty: 0.62<br>         Time window: 8:00 – 20:00<br>         Emission cap: 170 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.0         </div>`)[0];
+                popup_edd5867a856f1cb426206474e2f68ecd.setContent(html_e6adbf7aaf18598a56a987375af714b2);
+            
+        
+
+        circle_marker_4ea4b1c594a06f501c24497303954580.bindPopup(popup_edd5867a856f1cb426206474e2f68ecd)
+        ;
+
+        
+    
+    
+            circle_marker_4ea4b1c594a06f501c24497303954580.bindTooltip(
+                `<div>
+                     Z022: 260 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7c4383ecfd0818e68dbc4c9ac84a78d = L.circleMarker(
+                [40.7033, -74.0],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.9, "stroke": true, "weight": 1}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_ee5102884a6829b9046f91e68cfff9d2 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c51dd550be60f8ef1cda24a43f1a9c24 = $(`<div id="html_c51dd550be60f8ef1cda24a43f1a9c24" style="width: 100.0%; height: 100.0%;">         <b>Z023</b> — South District<br>         Daily demand: 295 pkg<br>         Priority delivery: 23%<br>         Delivery difficulty: 0.47<br>         Time window: 9:00 – 17:00<br>         Emission cap: 200 kg/day<br>         No LEZ restriction<br>         Congestion charge: $0.0         </div>`)[0];
+                popup_ee5102884a6829b9046f91e68cfff9d2.setContent(html_c51dd550be60f8ef1cda24a43f1a9c24);
+            
+        
+
+        circle_marker_a7c4383ecfd0818e68dbc4c9ac84a78d.bindPopup(popup_ee5102884a6829b9046f91e68cfff9d2)
+        ;
+
+        
+    
+    
+            circle_marker_a7c4383ecfd0818e68dbc4c9ac84a78d.bindTooltip(
+                `<div>
+                     Z023: 295 pkg/day
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38cac60ee5c0fd97d2f2fc10470edf8c = L.circleMarker(
+                [40.7263, -73.9995],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_abe860954dfa7532adc05014777b73f3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_2510b22f042d531acff4ee6ea368970c = $(`<div id="html_2510b22f042d531acff4ee6ea368970c" style="width: 100.0%; height: 100.0%;">         <b>Z024</b> — West Side<br>         Daily demand: 270 pkg<br>         Priority delivery: 34%<br>         Delivery difficulty: 0.6<br>         Time window: 10:00 – 19:00<br>         Emission cap: 150 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $3.5         </div>`)[0];
+                popup_abe860954dfa7532adc05014777b73f3.setContent(html_2510b22f042d531acff4ee6ea368970c);
+            
+        
+
+        circle_marker_38cac60ee5c0fd97d2f2fc10470edf8c.bindPopup(popup_abe860954dfa7532adc05014777b73f3)
+        ;
+
+        
+    
+    
+            circle_marker_38cac60ee5c0fd97d2f2fc10470edf8c.bindTooltip(
+                `<div>
+                     Z024: 270 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e81cca949649bbfa838214e30916a54 = L.circleMarker(
+                [40.7172, -73.9888],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F46D43", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.2, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_881b87498c7f58c1f031653e7d979740 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ae1ac5df46060e162fdbbcea9b950a5a = $(`<div id="html_ae1ac5df46060e162fdbbcea9b950a5a" style="width: 100.0%; height: 100.0%;">         <b>Z025</b> — Central<br>         Daily demand: 310 pkg<br>         Priority delivery: 40%<br>         Delivery difficulty: 0.67<br>         Time window: 8:00 – 20:00<br>         Emission cap: 130 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $4.5         </div>`)[0];
+                popup_881b87498c7f58c1f031653e7d979740.setContent(html_ae1ac5df46060e162fdbbcea9b950a5a);
+            
+        
+
+        circle_marker_5e81cca949649bbfa838214e30916a54.bindPopup(popup_881b87498c7f58c1f031653e7d979740)
+        ;
+
+        
+    
+    
+            circle_marker_5e81cca949649bbfa838214e30916a54.bindTooltip(
+                `<div>
+                     Z025: 310 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_199d23c6515e0fd680c2eb9d341c95e6 = L.circleMarker(
+                [40.7192, -73.9965],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F46D43", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_7911b66cb23746ca936830628864229b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_86dde6cd8bcb160562f4ed8208cf28f9 = $(`<div id="html_86dde6cd8bcb160562f4ed8208cf28f9" style="width: 100.0%; height: 100.0%;">         <b>Z026</b> — Central<br>         Daily demand: 315 pkg<br>         Priority delivery: 39%<br>         Delivery difficulty: 0.65<br>         Time window: 9:00 – 21:00<br>         Emission cap: 130 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $4.5         </div>`)[0];
+                popup_7911b66cb23746ca936830628864229b.setContent(html_86dde6cd8bcb160562f4ed8208cf28f9);
+            
+        
+
+        circle_marker_199d23c6515e0fd680c2eb9d341c95e6.bindPopup(popup_7911b66cb23746ca936830628864229b)
+        ;
+
+        
+    
+    
+            circle_marker_199d23c6515e0fd680c2eb9d341c95e6.bindTooltip(
+                `<div>
+                     Z026: 315 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_454bfee29de733169b134028343b7cfc = L.circleMarker(
+                [40.7087, -73.9835],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D7191C", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_51d81dc68558927037d7054c828bacd0 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_0bcbba5293a947a36a23cc3cb6c515a1 = $(`<div id="html_0bcbba5293a947a36a23cc3cb6c515a1" style="width: 100.0%; height: 100.0%;">         <b>Z027</b> — East Side<br>         Daily demand: 285 pkg<br>         Priority delivery: 29%<br>         Delivery difficulty: 0.55<br>         Time window: 10:00 – 19:00<br>         Emission cap: 180 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.5         </div>`)[0];
+                popup_51d81dc68558927037d7054c828bacd0.setContent(html_0bcbba5293a947a36a23cc3cb6c515a1);
+            
+        
+
+        circle_marker_454bfee29de733169b134028343b7cfc.bindPopup(popup_51d81dc68558927037d7054c828bacd0)
+        ;
+
+        
+    
+    
+            circle_marker_454bfee29de733169b134028343b7cfc.bindTooltip(
+                `<div>
+                     Z027: 285 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_416a1b2bb729f465a488a1c2c367520e = L.circleMarker(
+                [40.7242, -74.0025],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1A9641", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_011db4691b3f3e6ec42ea2ea9b797c2f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_10c55bda03ab749675ba749193ff07eb = $(`<div id="html_10c55bda03ab749675ba749193ff07eb" style="width: 100.0%; height: 100.0%;">         <b>Z028</b> — West Side<br>         Daily demand: 270 pkg<br>         Priority delivery: 32%<br>         Delivery difficulty: 0.61<br>         Time window: 8:00 – 18:00<br>         Emission cap: 150 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $3.5         </div>`)[0];
+                popup_011db4691b3f3e6ec42ea2ea9b797c2f.setContent(html_10c55bda03ab749675ba749193ff07eb);
+            
+        
+
+        circle_marker_416a1b2bb729f465a488a1c2c367520e.bindPopup(popup_011db4691b3f3e6ec42ea2ea9b797c2f)
+        ;
+
+        
+    
+    
+            circle_marker_416a1b2bb729f465a488a1c2c367520e.bindTooltip(
+                `<div>
+                     Z028: 270 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36af88f081b82071f9d43eb8008ce6a4 = L.circleMarker(
+                [40.7048, -73.9983],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FDAE61", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.9, "stroke": true, "weight": 1}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_46994ccd1615a81c550d6c08dfc63cb7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_fbda4d86890ccb4d1d41bed8b8fc8a2c = $(`<div id="html_fbda4d86890ccb4d1d41bed8b8fc8a2c" style="width: 100.0%; height: 100.0%;">         <b>Z029</b> — South District<br>         Daily demand: 295 pkg<br>         Priority delivery: 25%<br>         Delivery difficulty: 0.48<br>         Time window: 9:00 – 17:00<br>         Emission cap: 200 kg/day<br>         No LEZ restriction<br>         Congestion charge: $0.0         </div>`)[0];
+                popup_46994ccd1615a81c550d6c08dfc63cb7.setContent(html_fbda4d86890ccb4d1d41bed8b8fc8a2c);
+            
+        
+
+        circle_marker_36af88f081b82071f9d43eb8008ce6a4.bindPopup(popup_46994ccd1615a81c550d6c08dfc63cb7)
+        ;
+
+        
+    
+    
+            circle_marker_36af88f081b82071f9d43eb8008ce6a4.bindTooltip(
+                `<div>
+                     Z029: 295 pkg/day
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f85afb01a3a6c508fd06d37d3210aede = L.circleMarker(
+                [40.7316, -73.9895],
+                {"bubblingMouseEvents": true, "color": "#CC0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#762A83", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.1, "stroke": true, "weight": 2}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+        var popup_266ca65cc2854a531fc1da801243bece = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_96fc0a4ea1171b5d5037f68e67a7b4aa = $(`<div id="html_96fc0a4ea1171b5d5037f68e67a7b4aa" style="width: 100.0%; height: 100.0%;">         <b>Z030</b> — North District<br>         Daily demand: 255 pkg<br>         Priority delivery: 37%<br>         Delivery difficulty: 0.63<br>         Time window: 10:00 – 20:00<br>         Emission cap: 170 kg/day<br>         <b style="color:red">⚡ Low Emission Zone</b><br>         Congestion charge: $2.0         </div>`)[0];
+                popup_266ca65cc2854a531fc1da801243bece.setContent(html_96fc0a4ea1171b5d5037f68e67a7b4aa);
+            
+        
+
+        circle_marker_f85afb01a3a6c508fd06d37d3210aede.bindPopup(popup_266ca65cc2854a531fc1da801243bece)
+        ;
+
+        
+    
+    
+            circle_marker_f85afb01a3a6c508fd06d37d3210aede.bindTooltip(
+                `<div>
+                     Z030: 255 pkg/day ⚡LEZ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_e25818ff456ce6457ae1206e050b4222 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_a822d16ceeb42060787661ac5edb3fe0 = L.polyline(
+                [[40.7128, -73.996], [40.7129, -73.9958]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_e520a8043be848f55e630c6fa8329df4 = L.polyline(
+                [[40.7128, -73.996], [40.7145, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c0606086139ddcecdd58ebb45f7f9da4 = L.polyline(
+                [[40.7128, -73.996], [40.7168, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_0f94c6db72393573a6accf36d9798e65 = L.polyline(
+                [[40.7128, -73.996], [40.7072, -73.9882]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_90d669aa1e63dbd84c5d25b0a308580f = L.polyline(
+                [[40.7128, -73.996], [40.7092, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c2ce1963ff0b4de8dfd9a3c47346a4ad = L.polyline(
+                [[40.7128, -73.996], [40.7198, -73.9825]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_77a719262b27be22a31d18b548e64969 = L.polyline(
+                [[40.7128, -73.996], [40.7213, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_86dabb978c31a7023642c15448602a01 = L.polyline(
+                [[40.7128, -73.996], [40.7252, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_8912750acc4ead19d7016e5b35afdb82 = L.polyline(
+                [[40.7128, -73.996], [40.7183, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_ffbfe0366a4e7a49dc63254b07be233a = L.polyline(
+                [[40.7128, -73.996], [40.7093, -74.0015]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_18b9d42baebed40a369afa2a470f047c = L.polyline(
+                [[40.7128, -73.996], [40.7042, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_fd48f17f90d7b655f06a2bc2ca700ef1 = L.polyline(
+                [[40.7128, -73.996], [40.7067, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_2f6d941aa32e2bdaeb4064b6d53c32f6 = L.polyline(
+                [[40.7128, -73.996], [40.7303, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_bb20035c701344afd8097be4a95bc547 = L.polyline(
+                [[40.7128, -73.996], [40.7342, -73.9878]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_919e2f6f2f67e720caf2a14313b2dd62 = L.polyline(
+                [[40.7128, -73.996], [40.7283, -73.9818]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_06a8c444888fba0ee839326b1c49bcb3 = L.polyline(
+                [[40.7128, -73.996], [40.7202, -73.9757]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_52cf25f8a0b28ca1c52651e9f2e18f3c = L.polyline(
+                [[40.7128, -73.996], [40.7153, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1f72a2d1d525a7d59ab6b0cba13afa32 = L.polyline(
+                [[40.7128, -73.996], [40.7022, -73.9798]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_eae4a3bc22520409c95e18347d4c8ec1 = L.polyline(
+                [[40.7128, -73.996], [40.7383, -73.99]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_528353ac3626e8b628a09842e4a4d958 = L.polyline(
+                [[40.7128, -73.996], [40.7223, -74.0005]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1438d8ce41101ab7041cd277a4de7c12 = L.polyline(
+                [[40.7128, -73.996], [40.7113, -73.9777]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_7f87833c7119080db4068b0411613f1a = L.polyline(
+                [[40.7128, -73.996], [40.7333, -73.995]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_722d42d02f622ed97d83b732b4e4571f = L.polyline(
+                [[40.7128, -73.996], [40.7033, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_591d9cc303cc9e3dab5d2216eb016a68 = L.polyline(
+                [[40.7128, -73.996], [40.7263, -73.9995]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c1fc69849b375aa214d7f6674215ad4c = L.polyline(
+                [[40.7128, -73.996], [40.7172, -73.9888]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6bd509e4682671067d82c9b1e66579f8 = L.polyline(
+                [[40.7128, -73.996], [40.7192, -73.9965]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_26ae78bc9c8d7ec640da1910a254aafc = L.polyline(
+                [[40.7128, -73.996], [40.7087, -73.9835]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_30fbec63fcc079a280ec76add3bf6267 = L.polyline(
+                [[40.7128, -73.996], [40.7242, -74.0025]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_05d858cbc565b39d37e4475a714231c5 = L.polyline(
+                [[40.7128, -73.996], [40.7048, -73.9983]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_be09146b88c9c7a6dccc8a57ce3aaf27 = L.polyline(
+                [[40.7128, -73.996], [40.7316, -73.9895]],
+                {"bubblingMouseEvents": true, "color": "#2C7BB6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2C7BB6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_eb12f900d6ebfdeb3d4e3a823a6573aa = L.polyline(
+                [[40.707, -73.9885], [40.7129, -73.9958]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6be87aa57f2a0cc6604816f99f256fe7 = L.polyline(
+                [[40.707, -73.9885], [40.7145, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_a5d022fa55848de84d3c9383ceae755e = L.polyline(
+                [[40.707, -73.9885], [40.7168, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1691a5acd3517d65eeed64b1181407dc = L.polyline(
+                [[40.707, -73.9885], [40.7072, -73.9882]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6bff5fbf0ba3b142a2d9abf76f09de83 = L.polyline(
+                [[40.707, -73.9885], [40.7092, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_4a59284a42cb2af31b6fdd49366d57eb = L.polyline(
+                [[40.707, -73.9885], [40.7198, -73.9825]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_05f5ac83a83f8c03d2320a294109cb82 = L.polyline(
+                [[40.707, -73.9885], [40.7213, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_cbe0fd406831534c1a63f04af25dc84e = L.polyline(
+                [[40.707, -73.9885], [40.7252, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_7640ae2865840d4c20c2c05ba4a2be6d = L.polyline(
+                [[40.707, -73.9885], [40.7183, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_a1abfbbbe9d2b00bb4f20f43b5f17d8b = L.polyline(
+                [[40.707, -73.9885], [40.7093, -74.0015]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_23fec420ae40341a76e4204825ca7701 = L.polyline(
+                [[40.707, -73.9885], [40.7042, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9bb9e9757b054c60aef73dd525ef47d0 = L.polyline(
+                [[40.707, -73.9885], [40.7067, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_2eecfc662bf74b6eb7c20d02b6e6c29f = L.polyline(
+                [[40.707, -73.9885], [40.7303, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_fac23d8ea1f48602751a1274edfb0470 = L.polyline(
+                [[40.707, -73.9885], [40.7342, -73.9878]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_aa5d5944778ff582345f507e1fccbcd3 = L.polyline(
+                [[40.707, -73.9885], [40.7283, -73.9818]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_12eefa4a8eaa1c37ff07616f694dc8ab = L.polyline(
+                [[40.707, -73.9885], [40.7202, -73.9757]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_222cc4a0ad49f1c15603c1fbf44f6617 = L.polyline(
+                [[40.707, -73.9885], [40.7153, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_2c4d1309a7aea39f577360a2ab7d4481 = L.polyline(
+                [[40.707, -73.9885], [40.7022, -73.9798]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c105f6c3bb36ffc654acc415edce6080 = L.polyline(
+                [[40.707, -73.9885], [40.7383, -73.99]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_4ec789202832817a7db276cff23ca003 = L.polyline(
+                [[40.707, -73.9885], [40.7223, -74.0005]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_bc4fe778565a5854c0c30d6500d85ae2 = L.polyline(
+                [[40.707, -73.9885], [40.7113, -73.9777]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_d3188ec22992afe9850ebc5e246cbd93 = L.polyline(
+                [[40.707, -73.9885], [40.7333, -73.995]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1fd3b3522ec69770aeb8faaabd774b35 = L.polyline(
+                [[40.707, -73.9885], [40.7033, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_b01146107ed9265ac41d595b486103a5 = L.polyline(
+                [[40.707, -73.9885], [40.7263, -73.9995]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_756ae3516013bc4e3cc5f9a20c984775 = L.polyline(
+                [[40.707, -73.9885], [40.7172, -73.9888]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_b5c7e7a77bfbaac67558585cf495ad79 = L.polyline(
+                [[40.707, -73.9885], [40.7192, -73.9965]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_01d3a2cea80ba850104a1a04e5fe3518 = L.polyline(
+                [[40.707, -73.9885], [40.7087, -73.9835]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5295c8ce7910d32ca8cc22b804e9d026 = L.polyline(
+                [[40.707, -73.9885], [40.7242, -74.0025]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_ab04fa260f883a581f6995e4038bdc9b = L.polyline(
+                [[40.707, -73.9885], [40.7048, -73.9983]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5bbb3cfc58be4af14863797d92d7c52a = L.polyline(
+                [[40.707, -73.9885], [40.7316, -73.9895]],
+                {"bubblingMouseEvents": true, "color": "#D7191C", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D7191C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_30828cfb04b2be3933204b0e67f36f6d = L.polyline(
+                [[40.725, -73.9945], [40.7129, -73.9958]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_690e769f2161da4c8c5925f907e346f5 = L.polyline(
+                [[40.725, -73.9945], [40.7145, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_d505b06bec111868762e01927ea4a363 = L.polyline(
+                [[40.725, -73.9945], [40.7168, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_e2c2ebc2e3f1addbe755ad3813ea298d = L.polyline(
+                [[40.725, -73.9945], [40.7072, -73.9882]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_682840c59078e9bc537894ed94e230df = L.polyline(
+                [[40.725, -73.9945], [40.7092, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_254e50e87445791e88da9c15a62a4ad5 = L.polyline(
+                [[40.725, -73.9945], [40.7198, -73.9825]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_cd239cd572d87a2379afc1c870173a44 = L.polyline(
+                [[40.725, -73.9945], [40.7213, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5daa4e7e476509152ba02394fceb47fd = L.polyline(
+                [[40.725, -73.9945], [40.7252, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_0333079e0b7d0f4f00705ccc6e775dff = L.polyline(
+                [[40.725, -73.9945], [40.7183, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_425d0ffa4f0cab8b487c10eaeee19924 = L.polyline(
+                [[40.725, -73.9945], [40.7093, -74.0015]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_34b4f7d0d159bb6f5fff48e4c68a63a0 = L.polyline(
+                [[40.725, -73.9945], [40.7042, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_42619d8c28a6605b5f1867f576876469 = L.polyline(
+                [[40.725, -73.9945], [40.7067, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_3a05b871777adec8aa761f0513303cc2 = L.polyline(
+                [[40.725, -73.9945], [40.7303, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_4e501bf51f20460dd7e060144684c2c5 = L.polyline(
+                [[40.725, -73.9945], [40.7342, -73.9878]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1ff91f7cd7778ba2ffee57c4e449a957 = L.polyline(
+                [[40.725, -73.9945], [40.7283, -73.9818]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_17f910c10323814d39d4d30427f6fb8d = L.polyline(
+                [[40.725, -73.9945], [40.7202, -73.9757]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_ed15d12389bdcffc0ce8c6cd84ba54b5 = L.polyline(
+                [[40.725, -73.9945], [40.7153, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_f46f094a70e5ad99bc3f3f07971135d8 = L.polyline(
+                [[40.725, -73.9945], [40.7022, -73.9798]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_73896715f2fa36cf5aae927ff0425e69 = L.polyline(
+                [[40.725, -73.9945], [40.7383, -73.99]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_a1e8433687201ef576d0a5caf0a2e0c4 = L.polyline(
+                [[40.725, -73.9945], [40.7223, -74.0005]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_54e3c895c6f848d1536912f6a72dcf44 = L.polyline(
+                [[40.725, -73.9945], [40.7113, -73.9777]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_e946b3ea1e6e0f0aa442ad9c0177cc08 = L.polyline(
+                [[40.725, -73.9945], [40.7333, -73.995]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_fa9f533b71ec78c6e504765ac4253bb4 = L.polyline(
+                [[40.725, -73.9945], [40.7033, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1eecc737aeeb8d80e5b34d03e3b79385 = L.polyline(
+                [[40.725, -73.9945], [40.7263, -73.9995]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_a03272e3cf7aa8a9127e223bbd4a8c0d = L.polyline(
+                [[40.725, -73.9945], [40.7172, -73.9888]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_3b22385ccf2db82ab01a218c62c3d269 = L.polyline(
+                [[40.725, -73.9945], [40.7192, -73.9965]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_8546a22ce9212e72f828d07991d313e7 = L.polyline(
+                [[40.725, -73.9945], [40.7087, -73.9835]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_8b83e56a2f97cb54442dbcab3499b540 = L.polyline(
+                [[40.725, -73.9945], [40.7242, -74.0025]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5991738a420fa03ebe5d478eeaf83269 = L.polyline(
+                [[40.725, -73.9945], [40.7048, -73.9983]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_ecad06f54144f57b6b7c97417dab36dc = L.polyline(
+                [[40.725, -73.9945], [40.7316, -73.9895]],
+                {"bubblingMouseEvents": true, "color": "#1A9641", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1A9641", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_7679f3fe9be39a3ab837e780030f7511 = L.polyline(
+                [[40.709, -74.0015], [40.7129, -73.9958]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6f191c2420785d938100ea87745e12c7 = L.polyline(
+                [[40.709, -74.0015], [40.7145, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1f9c93f4eaa0f83e423c1d3a01f486e1 = L.polyline(
+                [[40.709, -74.0015], [40.7168, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_282fa927ae16d97f3918e58f3146ae51 = L.polyline(
+                [[40.709, -74.0015], [40.7072, -73.9882]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_44b74847bdaa5a58d99e47d133f6574f = L.polyline(
+                [[40.709, -74.0015], [40.7092, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_22b69999b756125420b3d21b3eb5ff97 = L.polyline(
+                [[40.709, -74.0015], [40.7198, -73.9825]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c13bd2024228e96a1a086e28dd51e726 = L.polyline(
+                [[40.709, -74.0015], [40.7213, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_100ea6a8f4adbec3ddddb57ed90fd59f = L.polyline(
+                [[40.709, -74.0015], [40.7252, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_02a4344356dbe545f11dd29f672e7eb2 = L.polyline(
+                [[40.709, -74.0015], [40.7183, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_dbdfdefdc72eb7ca5b1e18b81a5e89d3 = L.polyline(
+                [[40.709, -74.0015], [40.7093, -74.0015]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1984b1e52aba0e815dfa725baa73acb3 = L.polyline(
+                [[40.709, -74.0015], [40.7042, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5ab6fe35c0ed54fcf9d4b4440316fa85 = L.polyline(
+                [[40.709, -74.0015], [40.7067, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_143aa0019878eb843c7954898d7dc357 = L.polyline(
+                [[40.709, -74.0015], [40.7303, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9f1005f16e9d32556066ad9e21e3da36 = L.polyline(
+                [[40.709, -74.0015], [40.7342, -73.9878]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_86a271fd51c0705d2cd7d2775ae63503 = L.polyline(
+                [[40.709, -74.0015], [40.7283, -73.9818]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_959c4bc7d83f2cbfbb51b6750a18cb30 = L.polyline(
+                [[40.709, -74.0015], [40.7202, -73.9757]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5516234eb06a51dfdca1029393610bdb = L.polyline(
+                [[40.709, -74.0015], [40.7153, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_da901636cc0797abf1a68073c2fb3312 = L.polyline(
+                [[40.709, -74.0015], [40.7022, -73.9798]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9377f4d53df4b2bd8fcc331a421ec9c2 = L.polyline(
+                [[40.709, -74.0015], [40.7383, -73.99]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_14db0bb00af8a6761ab1453bb272200e = L.polyline(
+                [[40.709, -74.0015], [40.7223, -74.0005]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_ce4d1b309532da98aabf0e20e16d3c65 = L.polyline(
+                [[40.709, -74.0015], [40.7113, -73.9777]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_598724df48129855b71378cff9a7c99c = L.polyline(
+                [[40.709, -74.0015], [40.7333, -73.995]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_26544aba872e5f994c2c3c5bda14ed00 = L.polyline(
+                [[40.709, -74.0015], [40.7033, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_24cd210285c1a45cdce0b5566850bf9b = L.polyline(
+                [[40.709, -74.0015], [40.7263, -73.9995]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_4e9be19ab70735cab7ba56bd62a8fe77 = L.polyline(
+                [[40.709, -74.0015], [40.7172, -73.9888]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9e82d595cd94e27839b81fd102f7b0f0 = L.polyline(
+                [[40.709, -74.0015], [40.7192, -73.9965]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_e04830804b8a60b64d47e6df66c01a2e = L.polyline(
+                [[40.709, -74.0015], [40.7087, -73.9835]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_8e272ef9a128c5c498ad4c3151eeb9d7 = L.polyline(
+                [[40.709, -74.0015], [40.7242, -74.0025]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5970f89c1403f5d7acb88ffa577c7f85 = L.polyline(
+                [[40.709, -74.0015], [40.7048, -73.9983]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_f38c7b86918d89317a651dbc9c6209e3 = L.polyline(
+                [[40.709, -74.0015], [40.7316, -73.9895]],
+                {"bubblingMouseEvents": true, "color": "#FDAE61", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FDAE61", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6d81cba43fe68177b19e9e750eb7c9f9 = L.polyline(
+                [[40.73, -73.9848], [40.7129, -73.9958]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_91c78f76491696ae4259736eeb92a3d6 = L.polyline(
+                [[40.73, -73.9848], [40.7145, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_4dbc55fe216b79419543f5da88ee39f1 = L.polyline(
+                [[40.73, -73.9848], [40.7168, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_375f3a7534133c589dacc00e46335f17 = L.polyline(
+                [[40.73, -73.9848], [40.7072, -73.9882]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_972f424219fda2263a26b5482f0a3497 = L.polyline(
+                [[40.73, -73.9848], [40.7092, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_3adbbf449fc5fd3c5ae3831507ffb70d = L.polyline(
+                [[40.73, -73.9848], [40.7198, -73.9825]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_56fea308ccdfeea171c359b4a3dba93c = L.polyline(
+                [[40.73, -73.9848], [40.7213, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_94be6c2d6d74ea84e6a4b0fce04786c8 = L.polyline(
+                [[40.73, -73.9848], [40.7252, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6dcf1a760df28eb61944eb01521f5b1a = L.polyline(
+                [[40.73, -73.9848], [40.7183, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_07594963616c4a7351d2d2bf16884757 = L.polyline(
+                [[40.73, -73.9848], [40.7093, -74.0015]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_7aea206564d2d6d03132afdd8f46f616 = L.polyline(
+                [[40.73, -73.9848], [40.7042, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6def3fedd397c35a4b06f9e6aeed1181 = L.polyline(
+                [[40.73, -73.9848], [40.7067, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_f9bc1d75bddd0637b2928cdd0e86e2f9 = L.polyline(
+                [[40.73, -73.9848], [40.7303, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_33ef7554289e0ea766a53bd9a5ff243c = L.polyline(
+                [[40.73, -73.9848], [40.7342, -73.9878]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5fa85acd3a37aca97704de535ad851f1 = L.polyline(
+                [[40.73, -73.9848], [40.7283, -73.9818]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_d030e0a903d2b3344bd165aa4a6b5fad = L.polyline(
+                [[40.73, -73.9848], [40.7202, -73.9757]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_bc89422f13200827b4d0d37885997307 = L.polyline(
+                [[40.73, -73.9848], [40.7153, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_bf5a8da23b79ec376766c093ab37c2ef = L.polyline(
+                [[40.73, -73.9848], [40.7022, -73.9798]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_ba57f9b3c2b74528c0838b19ab53c93f = L.polyline(
+                [[40.73, -73.9848], [40.7383, -73.99]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_3e532a24a0465b5e4bc15cb075949b39 = L.polyline(
+                [[40.73, -73.9848], [40.7223, -74.0005]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c970cd144e28e0fd983bde7f02b4410a = L.polyline(
+                [[40.73, -73.9848], [40.7113, -73.9777]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_e7f3115f79df008aea51ed68bc416d71 = L.polyline(
+                [[40.73, -73.9848], [40.7333, -73.995]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_96755943db9994b9e5ba510640091cfe = L.polyline(
+                [[40.73, -73.9848], [40.7033, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_41e674711bffabe61ddd36f00c8d5e0a = L.polyline(
+                [[40.73, -73.9848], [40.7263, -73.9995]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_a0f3c0380f81fd71b98762d472adc967 = L.polyline(
+                [[40.73, -73.9848], [40.7172, -73.9888]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_53e1ec9a4918d488a6716c55b8302ea3 = L.polyline(
+                [[40.73, -73.9848], [40.7192, -73.9965]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_aebd5c6b11d08553199c65806d888c76 = L.polyline(
+                [[40.73, -73.9848], [40.7087, -73.9835]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5d78dc62531e67eb397c5798613a24f5 = L.polyline(
+                [[40.73, -73.9848], [40.7242, -74.0025]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_0a6a0248ef05c3e4b6959e32fe44ff8f = L.polyline(
+                [[40.73, -73.9848], [40.7048, -73.9983]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_548d0097b716a3d9e09a8d2d4f371b7f = L.polyline(
+                [[40.73, -73.9848], [40.7316, -73.9895]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_f02040e3b91b0b77ac94a70741e18790 = L.polyline(
+                [[40.738, -73.99], [40.7129, -73.9958]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c5e9fd2bc84d8da84aa3f0ef3f6f3f1e = L.polyline(
+                [[40.738, -73.99], [40.7145, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_2e7f2ab4f34a8c5762b6753272eede25 = L.polyline(
+                [[40.738, -73.99], [40.7168, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_fb7f41cfe86546a8f096faf3e43fb179 = L.polyline(
+                [[40.738, -73.99], [40.7072, -73.9882]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c96641df663bbcf77e1918c90b0a60ab = L.polyline(
+                [[40.738, -73.99], [40.7092, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_2aa32d0d45c1a0f39fa80e18dae740f7 = L.polyline(
+                [[40.738, -73.99], [40.7198, -73.9825]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_020e1af0943266ff3b2adda4e15facbb = L.polyline(
+                [[40.738, -73.99], [40.7213, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_0c26ac685ef84a2824f8b79e6f3f9516 = L.polyline(
+                [[40.738, -73.99], [40.7252, -73.9945]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_bc939d15a367fd00e118c1e1ca63b46a = L.polyline(
+                [[40.738, -73.99], [40.7183, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1c1e5630712a6a346fa7bbf49a8d4207 = L.polyline(
+                [[40.738, -73.99], [40.7093, -74.0015]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_46055a6e7668d510484983b9e5953845 = L.polyline(
+                [[40.738, -73.99], [40.7042, -73.998]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_b257c3b1bc610aa464f36351a1a5c56c = L.polyline(
+                [[40.738, -73.99], [40.7067, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9b8a0d0e56d46adec9b73c0c836ffc2a = L.polyline(
+                [[40.738, -73.99], [40.7303, -73.9848]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_e7697208e6ac211b104c4122c470e76f = L.polyline(
+                [[40.738, -73.99], [40.7342, -73.9878]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_c7270269cd51dac41efe609015ccdbb7 = L.polyline(
+                [[40.738, -73.99], [40.7283, -73.9818]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9ac8b324efda34b0688f896b6ab0231d = L.polyline(
+                [[40.738, -73.99], [40.7202, -73.9757]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_5048f99ff359a5279a83a81bb6ddfe59 = L.polyline(
+                [[40.738, -73.99], [40.7153, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9273da4b571202b0a195a2a9e3aba493 = L.polyline(
+                [[40.738, -73.99], [40.7022, -73.9798]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_d3e489e072e22f8153bc61b2f7e3578c = L.polyline(
+                [[40.738, -73.99], [40.7383, -73.99]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_87ed52985a2b93e7d312093e7186e60e = L.polyline(
+                [[40.738, -73.99], [40.7223, -74.0005]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_6df0bc9158be3ab6bfb8b3e7b0684606 = L.polyline(
+                [[40.738, -73.99], [40.7113, -73.9777]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_23f03edd91ac2632b085531dab3c438d = L.polyline(
+                [[40.738, -73.99], [40.7333, -73.995]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_b441424305e76f5e6777401a3f7aef1d = L.polyline(
+                [[40.738, -73.99], [40.7033, -74.0]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_78ad850502cfcb13f4d59b2d5dd21671 = L.polyline(
+                [[40.738, -73.99], [40.7263, -73.9995]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_59f2af3f5e6e285cf2444b0c826c366b = L.polyline(
+                [[40.738, -73.99], [40.7172, -73.9888]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_9d6ef2156979815a8e8a2758d81096f7 = L.polyline(
+                [[40.738, -73.99], [40.7192, -73.9965]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_1abe2cb1cf45a76b9e2c86a81c8ab236 = L.polyline(
+                [[40.738, -73.99], [40.7087, -73.9835]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_b446343a81310d55a0b60050a5584ac7 = L.polyline(
+                [[40.738, -73.99], [40.7242, -74.0025]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_832e28bf42d39724567f656e18139577 = L.polyline(
+                [[40.738, -73.99], [40.7048, -73.9983]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            var poly_line_b39ada25bfff9bd1bb1e60ca95c5384a = L.polyline(
+                [[40.738, -73.99], [40.7316, -73.9895]],
+                {"bubblingMouseEvents": true, "color": "#762A83", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#762A83", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_e25818ff456ce6457ae1206e050b4222);
+        
+    
+            feature_group_e25818ff456ce6457ae1206e050b4222.addTo(map_ada94c0519fc7feb5f4510390f5be489);
+        
+    
+            var layer_control_43915b4aa9e42a0dec943a96e90c7b64_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_5d5662fe483d09ab2b53f89684f0ffb2,
+                },
+                overlays :  {
+                    "Delivery Routes" : feature_group_e25818ff456ce6457ae1206e050b4222,
+                },
+            };
+            let layer_control_43915b4aa9e42a0dec943a96e90c7b64 = L.control.layers(
+                layer_control_43915b4aa9e42a0dec943a96e90c7b64_layers.base_layers,
+                layer_control_43915b4aa9e42a0dec943a96e90c7b64_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_ada94c0519fc7feb5f4510390f5be489);
+
+        
+</script>
+</html>

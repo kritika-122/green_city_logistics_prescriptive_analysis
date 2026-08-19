@@ -1,0 +1,5 @@
+Vehicle Type,Fuel,Vehicles Owned,Active Routes,Total Trips/Day,Packages Served,Total Distance km,Operating Cost ($),Emissions (kg)
+Cargo Van - Conventional,Diesel,1,6,18,1770,6.4,2.05,1.8
+Delivery Truck - Electric,Electric,1,5,5,1570,1.7,22.88,0.14
+Electric Cargo Bike,Electric,5,2,37,550,25.9,94.57,0.28
+Cargo Scooter - Electric,Electric,22,17,192,4610,86.1,569.11,1.76

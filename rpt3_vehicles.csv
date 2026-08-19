@@ -1,0 +1,11 @@
+Vehicle,Fuel,Fleet Size,Trips,Pkgs Served,Total km,Op Cost,CO2 (kg)
+Cargo Van - Conventional,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Cargo Van - Hybrid,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Cargo Van - Electric,Elec/Hybrid,2,15,1500,18.8,$3,0.94
+Delivery Truck - Small,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Delivery Truck - Medium,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Delivery Truck - Electric,Elec/Hybrid,4,32,11200,33.1,$7,2.65
+Electric Cargo Bike,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Cargo Scooter - Electric,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Autonomous Delivery Robot,Elec/Hybrid,0,0,0,0.0,$0,0.0
+Drone - Small Payload,Elec/Hybrid,0,0,0,0.0,$0,0.0

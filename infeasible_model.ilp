@@ -1,0 +1,27 @@
+\ Model GreenCity_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xf64e84d4e3049222
+Minimize
+ 
+Subject To
+ demand_met[Z001]: packages[L001,Z001] + packages[L002,Z001]
+   + packages[L003,Z001] + packages[L004,Z001] + packages[L005,Z001]
+   + packages[L006,Z001] + packages[L007,Z001] + packages[L008,Z001]
+   + packages[L009,Z001] + packages[L010,Z001] + packages[L011,Z001]
+   + packages[L012,Z001] + packages[L013,Z001] + packages[L014,Z001]
+   + packages[L015,Z001] + packages[L016,Z001] + packages[L017,Z001]
+   + packages[L018,Z001] + packages[L019,Z001] + packages[L020,Z001]
+   + packages[L021,Z001] + packages[L022,Z001] + packages[L023,Z001]
+   + packages[L024,Z001] + packages[L025,Z001] = 350
+ c103_2hr_window[L009,Z001]: 120 serves[L009,Z001] >= 2
+ c103_2hr_window[L020,Z001]: 120 serves[L020,Z001] >= 3
+ c103_full_service[L009,Z001]: packages[L009,Z001] - 350 serves[L009,Z001]
+   = 0
+ c103_full_service[L020,Z001]: packages[L020,Z001] - 350 serves[L020,Z001]
+   = 0
+Bounds
+ packages[L009,Z001] free
+ packages[L020,Z001] free
+Binaries
+ serves[L009,Z001] serves[L020,Z001]
+End

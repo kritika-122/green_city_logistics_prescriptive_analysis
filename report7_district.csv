@@ -1,0 +1,7 @@
+District,Daily Demand,Facilities,Vehicles,Avg Travel (min),Total Emissions,District Cost ($),Cost/Package ($)
+Downtown,985,L003,Delivery Truck - Electric,1.0,0.07,15.18,0.015
+East Side,1695,"L005, L003",Delivery Truck - Electric,2.0,0.32,15.82,0.009
+West Side,1580,"L024, L003",Delivery Truck - Electric,1.2,0.18,21.51,0.014
+South District,1770,"L005, L012",Delivery Truck - Medium,1.3,0.9,0.96,0.001
+North District,1530,L014,Delivery Truck - Electric,1.3,0.22,12.6,0.008
+Central,940,"L024, L003",Delivery Truck - Electric,1.0,0.1,13.77,0.015

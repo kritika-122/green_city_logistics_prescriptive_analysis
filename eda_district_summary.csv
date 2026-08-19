@@ -1,0 +1,7 @@
+district,demand_zones,total_demand,avg_difficulty,candidate_sites,avg_setup_cost,avg_capacity,avg_emission_cap,lez_zones,avg_cong_charge,demand_per_site,pct_lez
+Central,3,940,0.66,2,357500.0,2800.0,130.0,3,4.5,470.0,100.0
+Downtown,3,985,0.68,3,403333.0,3767.0,120.0,3,5.0,328.0,100.0
+East Side,6,1695,0.55,5,417000.0,4620.0,180.0,6,2.5,339.0,100.0
+North District,6,1530,0.62,5,439000.0,4840.0,170.0,6,2.0,306.0,100.0
+South District,6,1770,0.47,5,471000.0,5380.0,200.0,0,0.0,354.0,0.0
+West Side,6,1580,0.61,5,422000.0,4200.0,150.0,6,3.5,316.0,100.0

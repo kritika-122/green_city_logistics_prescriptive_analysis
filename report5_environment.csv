@@ -1,0 +1,31 @@
+Zone,District,Emission Cap,Emissions Used,Slack (kg),Binding?,LEZ?,EV Compliant?,Status
+Z001,Downtown,120,0.034,119.966,No,Yes,Yes,OK
+Z002,Downtown,120,0.03,119.97,No,Yes,Yes,OK
+Z003,Downtown,120,0.008,119.992,No,Yes,Yes,OK
+Z004,East Side,180,0.065,179.935,No,Yes,Yes,OK
+Z005,East Side,180,0.007,179.993,No,Yes,Yes,OK
+Z006,East Side,180,0.214,179.786,No,Yes,Yes,OK
+Z007,West Side,150,0.119,149.881,No,Yes,Yes,OK
+Z008,West Side,150,0.095,149.905,No,Yes,Yes,OK
+Z009,West Side,150,0.1,149.9,No,Yes,Yes,OK
+Z010,South District,200,0.286,199.714,No,No,Yes,OK
+Z011,South District,200,0.26,199.74,No,No,Yes,OK
+Z012,South District,200,0.017,199.983,No,No,Yes,OK
+Z013,North District,170,0.106,169.894,No,Yes,Yes,OK
+Z014,North District,170,0.004,169.996,No,Yes,Yes,OK
+Z015,North District,170,0.162,169.838,No,Yes,Yes,OK
+Z016,East Side,180,0.388,179.612,No,Yes,Yes,OK
+Z017,West Side,150,0.106,149.894,No,Yes,Yes,OK
+Z018,South District,200,0.731,199.269,No,No,Yes,OK
+Z019,North District,170,0.112,169.888,No,Yes,Yes,OK
+Z020,Central,130,0.034,129.966,No,Yes,Yes,OK
+Z021,East Side,180,0.161,179.839,No,Yes,Yes,OK
+Z022,North District,170,0.134,169.866,No,Yes,Yes,OK
+Z023,South District,200,0.302,199.698,No,No,Yes,OK
+Z024,West Side,150,0.002,149.998,No,Yes,Yes,OK
+Z025,Central,130,0.039,129.961,No,Yes,Yes,OK
+Z026,Central,130,0.088,129.912,No,Yes,Yes,OK
+Z027,East Side,180,0.031,179.969,No,Yes,Yes,OK
+Z028,West Side,150,0.07,149.93,No,Yes,Yes,OK
+Z029,South District,200,0.202,199.798,No,No,Yes,OK
+Z030,North District,170,0.066,169.934,No,Yes,Yes,OK

@@ -1,0 +1,6 @@
+Facility,District,Zones Served,Total Packages,By District
+L003,Downtown,8,2385,"{'Downtown': 985, 'East Side': 270, 'West Side': 505, 'Central': 625}"
+L005,East Side,6,1725,"{'East Side': 1425, 'South District': 300}"
+L012,South District,5,1470,{'South District': 1470}
+L014,North District,6,1530,{'North District': 1530}
+L024,West Side,5,1390,"{'West Side': 1075, 'Central': 315}"

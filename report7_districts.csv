@@ -1,0 +1,7 @@
+District,Total Demand,Zones,Facilities,Vehicles Used,Avg Travel (min),Total Emissions,District Cost ($),Cost/Package ($)
+Downtown,985,3,L003,"Cargo Scooter - Electric, Delivery Truck - Electric",1.0,0.07,75.21,0.076
+East Side,1695,6,"L003, L005","Electric Cargo Bike, Cargo Scooter - Electric",2.0,0.87,217.33,0.128
+West Side,1580,6,"L003, L024","Cargo Scooter - Electric, Delivery Truck - Electric",1.2,0.49,194.95,0.123
+South District,1770,6,"L012, L005",Cargo Van - Conventional,1.3,1.8,2.05,0.001
+North District,1530,6,L014,Cargo Scooter - Electric,1.3,0.58,130.92,0.086
+Central,940,3,"L003, L024","Cargo Scooter - Electric, Delivery Truck - Electric",1.0,0.16,68.14,0.072

@@ -1,0 +1,26 @@
+Facility,District,Building Type,Open?,Daily Capacity,Demand Assigned,Utilization %,Setup Cost ($),Monthly OpEx ($),Suitability Score,Zoning
+L001,Downtown,Warehouse,no,5000,0,0.0,480000,16000,0.92,Low
+L002,Downtown,Retail Space,no,2500,0,0.0,320000,20800,0.85,Moderate
+L003,Downtown,Mixed-Use,YES,3800,2385,62.8,410000,18200,0.88,Moderate
+L004,East Side,Warehouse,no,7000,0,0.0,520000,15100,0.91,Low
+L005,East Side,Industrial,YES,6000,1725,28.7,490000,14400,0.87,Low
+L006,East Side,Retail Space,no,2100,0,0.0,290000,19300,0.83,High
+L007,West Side,Warehouse,no,4500,0,0.0,430000,16200,0.86,Moderate
+L008,West Side,Industrial,no,6200,0,0.0,510000,15200,0.89,Low
+L009,West Side,Office Space,no,2300,0,0.0,350000,20200,0.82,High
+L010,South District,Warehouse,no,7800,0,0.0,550000,15100,0.93,Low
+L011,South District,Industrial,no,6500,0,0.0,525000,15100,0.9,Low
+L012,South District,Mixed-Use,YES,3400,1470,43.2,380000,17200,0.84,Moderate
+L013,North District,Warehouse,no,5500,0,0.0,470000,15600,0.88,Low
+L014,North District,Retail Space,YES,2200,1530,69.5,310000,19600,0.81,High
+L015,North District,Mixed-Use,no,3600,0,0.0,400000,17600,0.85,Moderate
+L016,East Side,Industrial,no,6000,0,0.0,500000,15400,0.89,Low
+L017,West Side,Warehouse,no,4800,0,0.0,450000,15800,0.87,Moderate
+L018,South District,Office Space,no,2400,0,0.0,360000,20000,0.8,High
+L019,North District,Warehouse,no,7200,0,0.0,530000,15100,0.92,Low
+L020,Central,Mixed-Use,no,3500,0,0.0,395000,17900,0.86,Moderate
+L021,East Side,Retail Space,no,2000,0,0.0,285000,18900,0.82,High
+L022,North District,Industrial,no,5700,0,0.0,485000,15600,0.88,Low
+L023,South District,Warehouse,no,6800,0,0.0,540000,15200,0.91,Low
+L024,West Side,Mixed-Use,YES,3200,1390,43.4,370000,16900,0.84,Moderate
+L025,Central,Office Space,no,2100,0,0.0,320000,20400,0.79,High
